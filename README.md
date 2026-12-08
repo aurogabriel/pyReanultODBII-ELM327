@@ -2,6 +2,63 @@
 
 > 🇧🇷 [Português](#português) | 🇺🇸 [English](#english)
 
+## Ferramentas do carro: guia rápido / Car tools: quick start
+
+> The Flet app described further down predates the measurements. The car's engine ECU is a
+> **Valeo V42 on CAN 500k (7E0/7E8)**, not ISO 9141-2. Working tools are in `tools/`; findings
+> are in [`docs/p0130_investigation.md`](docs/p0130_investigation.md).
+
+**PC novo / new PC (uma vez / once):**
+
+```
+git clone https://github.com/aurogabriel/pyReanultODBII-ELM327
+cd pyReanultODBII-ELM327
+git checkout feature/real-car-data
+python tools/setup_pc.py --db "<caminho>\ecu 6897 ECU.zip" --ddt4all "<caminho>\ddt4all-master" --port COM6
+```
+
+- Copie à mão o zip do banco DDT e a pasta do ddt4all; não vão para o git. Só o `ddt_fit.py`
+  precisa deles.
+  *Copy the DDT zip and the ddt4all folder by hand; they are never in git. Only `ddt_fit.py`
+  needs them.*
+- Sem saber a porta? Ligue a ignição e use `--find-port` no lugar de `--port COM6`.
+  *Port unknown? Ignition on, then `--find-port` instead of `--port COM6`.*
+- Adaptador não pareado / adapter not paired ("OBDII", PIN 1234):
+  `.venv\Scripts\python.exe tools\bt_pair.py pair OBDII 1234`
+
+**Uso / use** (sempre com o Python do `.venv`, a partir de `tools/`; a porta e os caminhos vêm
+do `local_config.json` / *always the `.venv` Python, from `tools/`; port and paths come from
+`local_config.json`*):
+
+```
+cd tools
+..\.venv\Scripts\python.exe elm_probe.py send ATZ ATE0 ATH1 ATS0 ATSP6 ATSH7E0 ATCRA7E8 0101 03   # link + MIL + DTCs
+..\.venv\Scripts\python.exe live_logger.py --label cold_start --minutes 25                          # P0130 cold-start log
+..\.venv\Scripts\python.exe renault_snapshot.py --label sweep --reads ..\car_data\2026-12\reads_V42_2A_56.txt
+..\.venv\Scripts\python.exe ddt_fit.py decode V42_2A_56_V05_20121127T094220.json ..\logs\snapshots\<snap>.json
+```
+
+**Regras / rules:**
+- Só leitura por padrão: escrita, reset, programação e acesso de segurança nunca são enviados.
+  Sessão, atuadores e apagar DTC exigem flag explícita.
+  *Read-only by default: writes, resets, programming and security access are never sent;
+  session, actuators and DTC clear need explicit flags.*
+- **Não apague os DTCs:** o freeze frame é evidência. *Do not clear DTCs: the freeze frame is
+  evidence.*
+- Os logs brutos (`logs/`) têm o VIN e ficam fora do git. Antes de commitar, copie com
+  `tools/sanitize_car_data.py` para `car_data/`.
+  *Raw logs (`logs/`) contain the VIN and stay out of git; copy them to `car_data/` with
+  `tools/sanitize_car_data.py` before committing.*
+
+**Onde está o quê / where things are:**
+
+| | |
+|---|---|
+| [`docs/p0130_investigation.md`](docs/p0130_investigation.md) | Linha do tempo, conclusões, hipóteses, próximos passos (comece aqui) / timeline, findings, hypotheses, next steps (start here) |
+| [`docs/data_dictionary.md`](docs/data_dictionary.md) | Cada ID, byte e valor medido / every measured ID, byte and value |
+| [`car_data/`](car_data/README.md) | Dados das sessões, VIN mascarado / session data, VIN masked |
+| `tools/` | `elm_probe` (comandos), `live_logger` (log CSV), `renault_snapshot` (varreduras / sweeps), `ddt_fit` (definições DDT / DDT definitions), `sanitize_car_data`, `setup_pc`, `bt_pair` |
+
 ---
 
 ## English
