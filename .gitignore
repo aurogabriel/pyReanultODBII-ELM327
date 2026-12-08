@@ -38,3 +38,10 @@ build_error.txt
 # OS
 .DS_Store
 Thumbs.db
+
+# Car logs and snapshots contain the VIN
+logs/
+snapshots/
+# Third-party DDT ECU database: local use only, never committed
+*.zip
+ddt_db/
