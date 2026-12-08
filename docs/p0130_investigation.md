@@ -193,12 +193,24 @@ relay (`0x0645`).
 **Actuator:** the compressor relay (`30 27 00` start / `30 27 11` stop) needs the owner's OK. It is
 useful only if the button request does not reach the ECU.
 
-## 8. Evidence files (in `logs/`, git-ignored, contain the VIN)
+## 8. Evidence files
 
-- `elm_20261207_*.log`: first session (generic OBD, freeze frame).
-- `snapshots/20261208_121813_idle63C_v42.json`: V42 DID sweep, about 65 °C.
-- `snapshots/20261208_122529_idle_disc.json`: rival-only DIDs (0 answered).
-- `snapshots/20261208_122002_idle_21.json`: service-21 sweep.
-- `live_20261208_121303_warmup_from39C.csv`: warm-up 39 → 64 °C.
-- `decode_V42_idle63C.txt`: all 666 decoded fields.
-- `fit_20261208_idle63C.txt`: definition ranking (old scorer; rerun with the fixed one).
+- **VIN-masked copies are committed** in [`car_data/2026-12/`](../car_data/README.md). The
+  README there lists them.
+- The originals stay in the git-ignored `logs/`, because they contain the VIN.
+- The ranking file is `fit_20261208_all3_v2.txt` (fixed scorer, all three snapshots).
+
+## 9. Continuing on another PC
+
+1. `git clone` and check out `feature/real-car-data`.
+2. `pip install pyserial pytest`, then `python -m pytest tests` (89 tests, no hardware).
+3. Pair the adapter ("OBDII", PIN 1234) and note its COM port:
+   `python tools/bt_pair.py scan`.
+4. **Not in git:** copy these by hand.
+   - The DDT database `ecu 6897 ECU.zip`. Third-party: never commit it.
+   - The ddt4all source tree: `ddt4all-master/ddt4all-master/src`. Only `ddt_fit.py` needs these
+     two; live logging and sweeps do not.
+5. New raw logs land in `logs/`. Copy them to `car_data/` with `tools/sanitize_car_data.py`
+   before committing.
+6. Read this document first, then [data_dictionary.md](data_dictionary.md). §6 lists the
+   next steps.

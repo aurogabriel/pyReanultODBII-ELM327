@@ -1,4 +1,4 @@
-﻿"""Read-only live logger: polls OBD PIDs and engine-ECU DIDs in a loop and writes a CSV.
+"""Read-only live logger: polls OBD PIDs and engine-ECU DIDs in a loop and writes a CSV.
 
 Every request goes through elm_probe.classify(), so only read services can be sent.
 Raw payloads are always written; a few well-known OBD PIDs are also decoded.

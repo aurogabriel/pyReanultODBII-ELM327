@@ -1,0 +1,666 @@
+﻿22EF00  b  4.0       7e3a0001          DIDs supported in range [$EF01 - $EF20]
+22EF20  b  4.0       00008000          DIDs supported in range [$EF21 - $EF40]
+22F0E0  b  4.0       00000002          DIDs supported in range [$FD01 - $FEFF]
+22F180  b  4.0       00010000          DIDs supported in range [$F181- $F1A0]
+22F400  b  4.0       be3eb811          DIDs supported in range [$F401 - $F420]
+22F413  b  4.0              3 -        Location of oxygen sensors (OBD $F413)
+22F420  b  4.0       80018001          DIDs supported in range [$F421 - $F440]
+22F600  b  4.0       80000001          DIDs supported in range [$F600 - $F620]
+22F620  b  4.0       80000001          DIDs supported in range [$F621 - $F640]
+22F640  b  4.0       00000001          DIDs supported in range [$F641- $F660]
+22F660  b  4.0       00000001          DIDs supported in range [$F661- $F680]
+22F680  b  4.0       00000001          DIDs supported in range [$F681- $F6A0]
+22F6A0  b  4.0       80000001          DIDs supported in range [$F6A1- $F6C0]
+22F6C0  b  4.0       00000001          DIDs supported in range [$F6C1- $F6E0]
+22F6E0  b  4.0       00000000          DIDs supported in range [$F6E1- $F6FF]
+22F800  b  4.0       54000000          DIDs supported in range [$F801 - $F820]
+22FD00  b  4.0       60000000          DIDs supported in range [$FD01 - $FD20]
+22FD40  b  4.0       e00c0080          DIDs supported in range [$FD41 - $FD60]
+22FD80  b  4.0       a0200000          DIDs supported in range [$FD81 - $FDA0]
+22FEE0  b  4.0       80000001          DIDs supported in range [$FEE1 - $FEFF]
+2180    b 21.0           6080          CalibrationNumber
+2180    b  8.0             06          DiagnosticIdentificationCode
+2180    b 17.0           002a          SoftwareNumber
+2180    b  9.0         474c34          SupplierNumber.ITG
+2180    b 19.0           4700          EditionNumber
+2180    b 23.0          23710          PartNumber.BasicPartList
+2180    b 24.0          23710          HardwareNumber.BasicPartList
+2180    b 25.0          8200x          ApprovalNumber.BasicPartList
+2180    b  3.0     3331363452          PartNumber.LowerPart
+2180    b 12.0     3135343352          HardwareNumber.LowerPart
+2180    b 26.0        5DIGITS          ManufacturerIdentificationCode
+21F0    b 21.0           0000          CalibrationNumber
+21F0    b  8.0             06          DiagnosticIdentificationCode
+21F0    b 17.0           002a          SoftwareNumber
+21F0    b  9.0         474c34          SupplierNumber.ITG
+21F0    b 19.0           4700          EditionNumber
+21F0    b 23.0          23710          PartNumber.BasicPartList
+21F0    b 24.0          23710          HardwareNumber.BasicPartList
+21F0    b 25.0          8200x          ApprovalNumber.BasicPartList
+21F0    b  3.0     3139373652          PartNumber.LowerPart
+21F0    b 12.0     3135343352          HardwareNumber.LowerPart
+21F0    b 26.0        5DIGITS          ManufacturerIdentificationCode
+21F0    b  9.0         474c34          SupplierNumber
+21F1    b  3.0     3030303030          ApprovalNumber.LowerPart
+21F1    b  8.0     56414c454f          ProgrammingSiteReference
+21F1    b 13.0     0000000000          ProgrammingToolReference
+21F1    b 18.0              0          NumberOfReprogrammings
+21F1    b 19.0         120723          DateOfReprogramming
+21F1    b 24.0             92          SaveMarking
+21F1    b 25.0           bb80          CrcOfLogSave
+21F1    b 22.0           1242          TimeOfReprogramming
+222000  b  4.0       febf1415          DIDs supported in range [$2001 - $2020]
+222001  b  4.0 64.70000000000005 °C       Engine coolant temperature
+222002  b  4.0         803.25 rpm      Engine speed
+222003  b  4.0              0 km/h     Vehicle speed
+222004  b  4.0        -3.0625 N.m      Estimated effective engine torque
+222005  b  4.0          14.01 V        Battery voltage
+222006  b  4.0         174882 km       Total vehicle distance
+222007  b  4.0            100 °C       Oil temperature - engine
+222009  b  4.0           1006 mbar     Atmospheric pressure
+22200B  b  4.0            743 mV       Accelerator pedal voltage - track 1
+22200C  b  4.0            361 mV       Accelerator pedal voltage - track 2
+22200D  b  4.0           0.81 V        Freon pressure sensor voltage
+22200E  b  4.7         key on          Key state
+22200F  b  4.4    not pressed          Brake pedal - switches consolidation state
+222010  b  4.0 engine autonomious          Engine status
+222014  b  4.7   synchronized          Camshaft/crankshaft synchronization state
+222016  b  4.7             ok          Crankshaft synchronization state
+22201C  b  4.0             00          Monitool - Supervisor status
+222020  b  4.0       fd0da693          DIDs supported in range [$2021 - $2040]
+222021  b  4.0           4989 mV       Sensors supply voltage 1
+222022  b  4.0           4990 mV       Sensors supply voltage 2
+222023  b  4.0              0 mV       Sensors supply voltage 3
+222024  b  4.0            800 rpm      Idle engine speed setpoint
+222026  b  4.6    Not pressed          Brake pedal - open active switch state
+222028  b  4.6             on          MIL lamp request state
+22202D  b  4.7  not protected          Protected state
+22202E  b  4.0              0 -        Accelerator pedal position
+222030  b  4.0              0 °Crk     Intake camshaft phaser position setpoint
+222031  b  4.0              0 °Crk     Intake camshaft phaser position
+222033  b  4.0              0 %        Intake camshaft phaser PWM command
+222036  b  4.0              0 -        Counter of inconsistencies between accelerator pedal and brake
+222037  b  4.0          6.625 N.m      Engine torque without gearbox request
+222039  b  4.0              0 mV       CCSL - Steering wheel push buttons voltage
+22203C  b  4.7            off          Cruise control On/Off button state
+22203F  b  4.7            off          Speed limiter On/Off button state
+222040  b  4.0       774002fb          DIDs supported in range [$2041 - $2060]
+222042  b  4.7        without          Configuration - Air conditioning control unit
+222043  b  4.7           with          Configuration - Freon pressure sensor
+222044  b  4.0              0 -        Powertrain setpoint
+222046  b  4.6 cranking relay switched off          Starter status
+222047  b  4.7            yes          First start done
+222048  b  4.5     no request          Cranking autorisation status
+222057  b  4.0            350 W        Alternator power
+22205A  b  4.0 activation state          Idle engine speed regulation status
+22205B  b  4.7    deactivated          Limp home activation state
+22205C  b  4.6 no test of readiness codes status & readiness codes not completed          OBD readiness codes status
+22205D  b  4.7 foot up and CCSL deactivated          No driver request state (pedal/CCSL)
+22205F  b  4.0           1000 rpm      Requested idle speed setpoint for LCV's accessories
+222060  b  4.0       ffee0003          DIDs supported in range [$2061 - $2080]
+222061  b  4.0          6.625 N.m      Effective engine torque target requested by real (pedal) and virtual (ACC/CC/SL) drivers
+222062  b  4.0         6.4375 N.m      Effective engine torque setpoint requested by real (pedal) and virtual (ACC/CC/SL) drivers
+222063  b  4.0        6.28125 N.m      Minimum engine torque
+222064  b  4.0       52.40625 N.m      Maximum engine torque
+222065  b  4.0           1600 N.m      Maximum engine torque with dynamic limitations
+222066  b  4.0       20.65625 N.m      Engine torque losses
+222067  b  4.0       29.28125 N.m      Final indicated torque raw
+222068  b  4.0        29.8125 N.m      Final indicated torque target
+222069  b  4.0        23.5625 N.m      Final indicated torque setpoint
+22206D  b  4.7  not connected          Configuration - Clutch pedal - minimum travel switch
+22206E  b  4.7           with          Configuration - Brake pedal - open active switch
+22206F  b  4.0     no request          Synthesis of engine stop requests
+22207F  b  4.7             no          Starter fault
+222080  b  4.0       ff01ffe8          DIDs supported in range [$2081 - $20A0]
+222081  b  4.7        without          Configuration - AGB (automatic gearbox)
+222082  b  4.7        without          Configuration - ACC (adaptative cruise control)
+222083  b  4.7        without          Configuration - SDL (speed and distance limiter)
+222084  b  4.7        without          Configuration - USM (underhood switching module)
+222085  b  4.7        without          Configuration - BCM (body control module)
+222087  b  4.7        without          Configuration - Cluster control unit
+222088  b  4.7        without          Configuration - ABS/ESP
+222090  b  4.0   not detected          Coherent airbag crash frame detection
+222091  b  4.0  not memorized          Coherent airbag crash frame memorization
+222092  b  4.7             no          Air conditioning request
+222093  b  4.6 test conditions satisfied and correct cooling gas load          Test under pressure of the climatisation circuit
+222094  b  4.7             no          Combination of all vehicle air conditioning compressor inhibitions
+222095  b  4.7             no          Combination of all engine air conditioning compressor inhibitions
+222096  b  4.6    unavailable          Automatic gearbox cranking authorization
+222097  b  4.6 manual gearbox          Automatic gearbox cranking authorization via ECM
+222098  b  4.0              0 rpm      Accelerated idle speed requested by air conditioning
+222099  b  4.0              0 %        Alternator load
+22209A  b  4.0          6.625 N.m      Adaptative correction of the idle engine speed regulator
+22209B  b  4.7    deactivated          Configuration - Accessories idle engine speed strategy
+22209D  b  4.0            255 -        Electric balance counter
+222100  b  4.0       ff07f80d          DIDs supported in range [$2101 - $2020]
+222101  b  4.0              0 -        OWE - 4 last stored values of the oil drain type
+222102  b 13.0              0 km       OWE - 4 last stored values of total distance vehicle for each oil drain.1
+222102  b 10.0              0 km       OWE - 4 last stored values of total distance vehicle for each oil drain.2
+222102  b  7.0              0 km       OWE - 4 last stored values of total distance vehicle for each oil drain.3
+222102  b  4.0              0 km       OWE - 4 last stored values of total distance vehicle for each oil drain.4
+222103  b 16.0              0 trs      OWE - 4 last stored values of total number of engine revolutions for each oil drain.1
+222103  b 12.0              0 trs      OWE - 4 last stored values of total number of engine revolutions for each oil drain.2
+222103  b  8.0              0 trs      OWE - 4 last stored values of total number of engine revolutions for each oil drain.3
+222103  b  4.0              0 trs      OWE - 4 last stored values of total number of engine revolutions for each oil drain.4
+222104  b 10.0              0 km       OWE - 4 last stored values of remaining potential kilometers for each oil drain.1
+222104  b  8.0              0 km       OWE - 4 last stored values of remaining potential kilometers for each oil drain.2
+222104  b  6.0              0 km       OWE - 4 last stored values of remaining potential kilometers for each oil drain.3
+222104  b  4.0              0 km       OWE - 4 last stored values of remaining potential kilometers for each oil drain.4
+222106  b  4.5  European zone          OWE - Actual geographic zone
+222107  b  4.0              0 km       OWE - Total vehicle distance stored at the last oil dilution alert
+222108  b  4.0              0 km       OWE - Total vehicle distance stored at the last pre-alert
+22210E  b  4.0              0 trs      OWE - Number of engine revolutions since the last oil drain
+22210F  b  4.6              0 -        OWE - Internal number of the last oil drain
+222110  b  4.0              0 km       OWE - Total vehicle distance at the last oil drain
+222111  b  4.7 after-sales oil drain          OWE - Last oil drain type
+222113  b  4.0             20 °C       OWE - Oil temperature for oil wear estimation on previous engine off
+222114  b  4.7             no          OWE - Boolean set if the first oil dilution threshold is passed
+222115  b  4.7             no          OWE - Boolean set if the second oil dilution threshold is passed
+22211D  b  4.7    deactivated          OWE - Vehicle kilometers memorisation trigger before rising edge
+22211E  b  4.7    deactivated          OWE - Oil drain requested by the strategy
+222120  b  4.0       00000001          DIDs supported in range [$2121 - $2140]
+222140  b  4.0       ffffffff          DIDs supported in range [$2141 - $2160]
+222141  b  4.0           1093 -        TRZ - Value of the coeficient beta corrected by adaptative strategy during half-turn of cyl 1 and 4 for torque computation associated with the cylinders 2 and 3 combustion
+222142  b  4.7        learned          TRZ - the learning trz beta correction is validated
+222143  b  4.0           1064 -        TRZ - Value of the coeficient beta corrected by adaptative strategy during half-turn of cyl 2 and 3 for torque computation associated with the cylinders 1 and 4 combustion
+222144  b  4.0          65535 TDC      TRZ - Learning crankshaft defaults half turn counter
+222145  b  4.0          17019 -        TRZ - TRZ adaptive correction for torque calculation when cyl 1 and 4 are in combustion, filtered beta value for cylinders 1 and 4 equal to 16 * ad_b1 beta value
+222146  b  4.0          17486 -        TRZ - TRZ adaptive correction for torque calculation when cyl 2 and 3 are in combustion, filtered beta value for cylinders 2 and 3 equal to 16 * ad_b1 beta value
+222147  b  4.6              1 -        TLZ - Status of target adaptive process
+222148  b  4.0          15610          TLZ - Filtered adaptive value for cyl 1 and 4 in the first speed range
+222149  b  4.0          14620          TLZ - Filtered adaptive value for cyl 2 and 3 in the first speed range
+22214A  b  4.0          16090          TLZ - Filtered adaptive value for cyl 1 and 4 in the second speed range
+22214B  b  4.0          14849          TLZ - Filtered adaptive value for cyl 2 and 3 in the second speed range
+22214C  b  4.0          16416          TLZ - Filtered adaptive value for cyl 1 and 4 in the third speed range
+22214D  b  4.0          14317          TLZ - Filtered adaptive value for cyl 2 and 3 in the third speed range
+22214E  b  4.0          17054          TLZ - Filtered adaptive value for cyl 1 and 4 in the 4th speed range
+22214F  b  4.0          14267          TLZ - Filtered adaptive value for cyl 2 and 3 in the 4th speed range
+222154  b  4.0            102 TDC      TLZ - TDC counter for slow TLZBETA1 adaptive process
+222155  b  4.0            100 TDC      TLZ - TDC counter for TLZBETA2 fast adaptive process
+222156  b  4.5              4 -        TLZ - Last achieved adaptive value
+222157  b  4.0           4500 rpm      TLZ - Maximum engine speed for misfiring detection strategy
+222158  b  4.0          15610          TLZ - Filtered adaptive value for cylinders 1 and 4 during slow adaptive process
+222159  b  4.0          14620          TLZ - Filtered adaptive value for cylinders 2 and 3 during slow adaptive process
+22215A  b  4.0          65535 TDC      TLZ - Learning counter for realized half-turn default
+22215B  b  4.7        learned          TLZ - Learning half-turn default state
+22215C  b  4.0            503 -        TLZ - learning filtered value
+22215D  b  4.0             63 -        TLZ - TLZ adaptive correction
+22215E  b  4.0 2211935.8333333335 m        Distance driven since torque meter init
+22215F  b  4.7          tooth          Consolidated intake camshaft level
+222160  b  4.0       fc000001          DIDs supported in range [$2161 - $2180]
+222161  b  4.7       Detected          Crankshaft signal
+222162  b  4.0            649 -        Counter of loose of crankshaft synchronization
+222163  b  4.0              0 °Crk     Angular position of engine
+222180  b  4.0       027ff831          DIDs supported in range [$2181 - $21A0]
+222187  b  4.7  not activated          State of the CTP cutoff
+222190  b  4.0  Not activated          Torque safety monitoring status flags for snapshot data
+222200  b  4.0       c0000001          DIDs supported in range [$2201 - $2220]
+222201  b  4.0             68 -        Counter of near-failures of torque realization check
+222202  b  4.0            211 -        Counter of near-failures of torque request check
+222220  b  4.0       00d9ffe1          DIDs supported in range [$2221 - $2240]
+222229  b  4.7      activated          Air conditioning request detection
+22222A  b  4.0            4.8 bar      Relative air conditioning pressure
+22222C  b  4.6        no norm          Begin stroke clutch pedal switch for cruise control safety
+22222D  b  4.6        no norm          Begin stroke clutch pedal switch for cruise control
+222240  b  4.0       fff00001          DIDs supported in range [$2241 - $2260]
+222241  b  4.7      Forbidden          Allow comparison between measured angular positions of the camshaft wheel active edges and values stored in EEPROM
+222242  b  4.0              0 °Crk     Angular position stored in EEPROM for the active edge n° 0 (camshatf wheel)
+222243  b  4.0              0 °Crk     Angular position stored in EEPROM for the active edge n° 1 (camshatf wheel)
+222244  b  4.0              0 °Crk     Angular position stored in EEPROM for the active edge n° 2 (camshatf wheel)
+222245  b  4.0              0 °Crk     Angular position stored in EEPROM for the active edge n° 3 (camshatf wheel)
+222400  b  4.0       80201d81          DIDs supported in range [$2401 - $2420]
+222401  b  4.0           1006 mbar     Boost pressure
+22240B  b  4.0            365 mbar     Intake manifold pressure
+222414  b  4.0          13.65 %        Throttle valve position setpoint
+222415  b  4.0           13.7 %        Throttle valve position - track 1
+222416  b  4.0           13.7 %        Throttle valve position - track 2
+222418  b  4.0            683 mV       Throttle valve position sensor voltage - track 1
+222419  b  4.0           4311 mV       Throttle valve position sensor voltage - track 2
+222420  b  4.0       40020003          DIDs supported in range [$2421 - $2440]
+22242F  b  4.0           13.6 %        Throttle valve position
+22243F  b  4.0           37.8 °C       Intake manifold temperature
+222440  b  4.0       01f803fd          DIDs supported in range [$2441 - $2460]
+222448  b  4.0           1006 mbar     Pressure before turbine
+222449  b  4.0            146 mV       Catalyst exhaust gas upstream oxygen sensor voltage
+22244A  b  4.0            366 mV       Catalyst exhaust gas downstream oxygen sensor voltage
+22244B  b  4.0 92.55264912349503 %        Catalyst exhaust gas upstream oxygen resistance heater PWM command
+22244C  b  4.0 7.843444840974156 %        Catalyst exhaust gas downstream oxygen resistance heater PWM command
+22244D  b  4.0           37.8 °C       Inlet throttle upstream temperature
+222457  b  4.0            9.9 %        Throttle valve offset - min position - track 1
+222458  b  4.0             10 %        Throttle valve offset - min position - track 2
+222459  b  4.0          19.75 %        Throttle valve offset - limp home position - track 1
+22245A  b  4.0           19.6 %        Throttle valve offset - limp home position - track 2
+22245B  b  4.0           86.5 %        Throttle valve offset - max position - track 1
+22245C  b  4.0           86.5 %        Throttle valve offset - max position - track 2
+22245D  b  4.7            yes          Throttle valve offset - first learnings successfully done
+22245E  b  4.0 0.23577880859375 -        Engine air load
+222460  b  4.0       00020001          DIDs supported in range [$2461 - $2480]
+22246F  b  4.0          -2492 mV       Throttle valve voltage command
+222480  b  4.0       00003001          DIDs supported in range [$2481 - $24A0]
+222493  b  4.6  initial value          Result of the catalyst diagnostic after-sales routine
+222494  b  4.6  initial value          Result of the catalyst exhaust gas upstream oxygen sensor diagnostic after-sales routine
+2224A0  b  4.0       00000001          DIDs supported in range [$24A0 - $24C0]
+2224C0  b  4.0       98800201          DIDs supported in range [$24C1 - $24E0]
+2224C1  b  4.0           6500 TDC      Time expected to switch on the heating of the downstream sensor
+2224C4  b  4.0              0 TDC      Time expected to switch on the heating of the upstream sensor
+2224C5  b 36.0 4.172322000040164e-06 m²       Variable table for throttle area curve.1
+2224C5  b 34.0 6.794924400065409e-06 m²       Variable table for throttle area curve.2
+2224C5  b 32.0 1.1026851000106147e-05 m²       Variable table for throttle area curve.3
+2224C5  b 30.0 2.0325168600195653e-05 m²       Variable table for throttle area curve.4
+2224C5  b 28.0 3.278253000031557e-05 m²       Variable table for throttle area curve.5
+2224C5  b 26.0 4.750486620045729e-05 m²       Variable table for throttle area curve.6
+2224C5  b 24.0 7.301563500070286e-05 m²       Variable table for throttle area curve.7
+2224C5  b 22.0 0.00010627500180102303 m²       Variable table for throttle area curve.8
+2224C5  b 20.0 0.00017231689860165876 m²       Variable table for throttle area curve.9
+2224C5  b 18.0 0.00025778989500248155 m²       Variable table for throttle area curve.10
+2224C5  b 16.0 0.00036138268980347876 m²       Variable table for throttle area curve.11
+2224C5  b 14.0 0.00047880375180460905 m²       Variable table for throttle area curve.12
+2224C5  b 12.0 0.0006036753888058111 m²       Variable table for throttle area curve.13
+2224C5  b 10.0 0.0007268184924069965 m²       Variable table for throttle area curve.14
+2224C5  b  8.0 0.0008360141196080476 m²       Variable table for throttle area curve.15
+2224C5  b  6.0 0.0009164803296088222 m²       Variable table for throttle area curve.16
+2224C5  b  4.0 0.0009499781148091447 m²       Variable table for throttle area curve.17
+2224C9  b  4.0          19.75 %        Limp home position of the inlet throttle
+2224D7  b  4.0            371 hPa      Manifold pressure value from model
+2224E0  b  4.0       80000001          DIDs supported in range [$24E1 - $24FF]
+2224E1  b  4.0            364 hPa      Manifold pressure from sensor
+222500  b  4.0       fe000001          DIDs supported in range [$2501 - $2520]
+222501  b  4.7           true          End of the first learning phase, after first key on
+222502  b  4.0              0 -        Offset Deviation detected failure local counter
+222503  b  4.7    not learned          Request to relearn on next power latch phase
+222504  b  4.0              0 -        Springs check detected failure local counter
+222505  b  4.0              0 -        First Offset detected failure local counter
+222506  b  4.6    cold sensor          Progress in the heater strategy
+222507  b  4.6  start strategy applied          Heater strategy indicator
+222800  b  4.0       12000031          DIDs supported in range [$2801 - $2820]
+222804  b  4.7           2064 µs       Main injection period
+222807  b  4.0 1.1252813203300827 °Crk     Ignition advance
+22281B  b  4.7             ok          Fuel low level
+22281C  b  4.7             on          Gas pump command state
+222820  b  4.0       40000001          DIDs supported in range [$2821 - $2840]
+222822  b  4.0              0 %        Canister drain valve command
+222840  b  4.0       f3cdde7d          DIDs supported in range [$2841 - $2860]
+222841  b  4.0              0 -        Misfire counter - cylinder 1
+222842  b  4.0              0 -        Misfire counter - cylinder 2
+222843  b  4.0              0 -        Misfire counter - cylinder 3
+222844  b  4.0              0 -        Misfire counter - cylinder 4
+222847  b  4.0          65535 -        Knock counter detection - cylinder 1
+222848  b  4.0          65535 -        Knock counter detection - cylinder 2
+222849  b  4.0          65535 -        Knock counter detection - cylinder 3
+22284A  b  4.0          65535 -        Knock counter detection - cylinder 4
+22284D  b  4.0             95 -        Mean knock noise
+22284E  b  4.0 closed loop mode          Richness regulation status
+222850  b  4.0 1.0060619555506303 %        Richness regulation correction
+222851  b  4.0              1 -        Richness adaptation factor
+222852  b  4.0              0 µs       Richness adaptation offset
+222854  b  4.7           2420 µs       Injection time - cylinder 1 - 1st injection
+222855  b  4.7           2468 µs       Injection time - cylinder 2 - 1st injection
+222856  b  4.7           2460 µs       Injection time - cylinder 3 - 1st injection
+222857  b  4.7           2476 µs       Injection time - cylinder 4 - 1st injection
+22285A  b  4.0            243 °Crk     Opening angle - cylinder 1 - 1st injection
+22285B  b  4.0            243 °Crk     Opening angle - cylinder 2 - 1st injection
+22285C  b  4.0            243 °Crk     Opening angle - cylinder 3 - 1st injection
+22285D  b  4.0            243 °Crk     Opening angle - cylinder 4- 1st injection
+222860  b  4.0       feff783f          DIDs supported in range [$2861 - $2880]
+222861  b  4.7    deactivated          Gas pump priming state
+222862  b  4.7            yes          Gas pump priming done
+222866  b  4.7            yes          4 of the 5 zones engine learned.
+222867  b  4.0            115 -        Learning counter to adaptive least square method.
+222869  b  4.7              0 µs       Injection time - cylinder 1 - 2nd injection
+22286A  b  4.7              0 µs       Injection time - cylinder 2 - 2nd injection
+22286B  b  4.7              0 µs       Injection time - cylinder 3 - 2nd injection
+22286C  b  4.7              0 µs       Injection time - cylinder 4 - 2nd injection
+22286D  b  4.0              0 °Crk     Opening angle - cylinder 1 - 2nd injection
+22286E  b  4.0              0 °Crk     Opening angle - cylinder 2 - 2nd injection
+22286F  b  4.0              0 °Crk     Opening angle - cylinder 3 - 2nd injection
+222870  b  4.0              0 °Crk     Opening angle - cylinder 4 - 2nd injection
+222872  b  4.0          0.314 -        Corrective factor depending on "exotic fuel" quantity. For injection time
+222873  b  4.0 0.9999889730099261 -        Corrected average ALFACL for memorized fuel system diagnostic
+222874  b  4.0              0 -        Misfire counter
+222875  b  5.7            N/A          External controls denial status flags.0
+222875  b  5.6            N/A          External controls denial status flags.1
+222875  b  5.5            N/A          External controls denial status flags.2
+222875  b  5.4            N/A          External controls denial status flags.3
+222875  b  5.3            N/A          External controls denial status flags.4
+222875  b  5.2            N/A          External controls denial status flags.5
+222875  b  5.1            N/A          External controls denial status flags.6
+222875  b  5.0            N/A          External controls denial status flags.7
+222875  b  4.7            N/A          External controls denial status flags.8
+222875  b  4.6            N/A          External controls denial status flags.9
+222875  b  4.5            N/A          External controls denial status flags.10
+222875  b  4.4            N/A          External controls denial status flags.11
+222875  b  4.3            N/A          External controls denial status flags.12
+222875  b  4.2            N/A          External controls denial status flags.13
+222875  b  4.1            N/A          External controls denial status flags.14
+222875  b  4.0            N/A          External controls denial status flags.15
+222C00  b  4.0       30000001          DIDs supported in range [$2C01 - $2C20]
+222C03  b  4.5              0          Targetted gear engaged
+222C04  b  4.5              0          Current gear engaged
+222C20  b  4.0       00100001          DIDs supported in range [$2C21 - $2C40]
+222C2C  b  4.7   no kick down          Kick down state
+222C40  b  4.0       00000000          DIDs supported in range [$2C41 - $2C60]
+222863  b  8.0             67 -        Minimum gap compared to the initial linear.1
+222863  b  7.0             82 -        Minimum gap compared to the initial linear.2
+222863  b  6.0             68 -        Minimum gap compared to the initial linear.3
+222863  b  5.0             86 -        Minimum gap compared to the initial linear.4
+222863  b  4.0             84 -        Minimum gap compared to the initial linear.5
+222864  b  8.0            135 -        Maximum gap compared to the initial linear.1
+222864  b  7.0            125 -        Maximum gap compared to the initial linear.2
+222864  b  6.0            118 -        Maximum gap compared to the initial linear.3
+222864  b  5.0            124 -        Maximum gap compared to the initial linear.4
+222864  b  4.0            126 -        Maximum gap compared to the initial linear.5
+22FD8B  b  4.0      1.0546875 V        Engine coolant temperature sensor voltage
+22204A  b  4.7 No Fan 1 request from ECM          Motor-fans requests.0
+22204A  b  4.6 No fan 2 request from ECM          Motor-fans requests.1
+22204A  b  4.4 No fan 2 request from air conditioning          Motor-fans requests.3
+22204A  b  4.5 No Fan 1 request from air conditioning          Motor-fans requests.2
+22204A  b  4.3 No fan 1 request from automatic gearbox          Motor-fans requests.4
+22204A  b  4.2 No fan 2 request from automatic gearbox          Motor-fans requests.5
+22204A  b  4.1 No fan 1 final CAN request          Motor-fans requests.6
+22204A  b  4.0 No fan 2 final CAN request          Motor-fans requests.7
+222150  b  4.0          13167          TLZ - Filtered adaptive value for cyl 1 and 4 in the 5th speed range
+222151  b  4.0          11226          TLZ - Filtered adaptive value for cyl 2 and 3 in the 5th speed range
+222152  b  4.0          13167          TLZ - Filtered adaptive value for cyl 1 and 4 in the 6th speed range
+222153  b  4.0          11226          TLZ - Filtered adaptive value for cyl 2 and 3 in the 6th speed range
+222164  b  4.7    Not enabled          Long engine start request
+222165  b  4.7        Enabled          TLZ - High speed and fast adaptative crank shaft learning strategy finished
+222191  b  4.0              0 W        Power consumed by PTC
+222195  b  4.7  Not activated          PTC engine idle speed increase request
+22F6A1  b 10.0              0          OBDMID-Misfire diagnostic.2
+22F6A1  b  8.0              0          OBDMID-Misfire diagnostic.3
+22F6A1  b  6.0              0          OBDMID-Misfire diagnostic.4
+22F6A1  b  4.0          34305          OBDMID-Misfire diagnostic.5
+22F6A1  b 11.0              0          OBDMID-Misfire diagnostic.1
+22287F  b  4.0             17 l        Memorized variable of the fuel level
+22FD81  b  4.0  1.33544921875 V        Intake manifold pressure sensor voltage
+222865  b  8.7 at least one learning          Boolean for information "at least one learning in the zone".1
+222865  b  7.7 at least one learning          Boolean for information "at least one learning in the zone".2
+222865  b  6.7 at least one learning          Boolean for information "at least one learning in the zone".3
+222865  b  5.7 at least one learning          Boolean for information "at least one learning in the zone".4
+222865  b  4.7 at least one learning          Boolean for information "at least one learning in the zone".5
+222232  b  4.0              0 -        Counter of success of cylinder recognition in idle speed regulation
+222233  b  4.0            534 -        Counter of confirmation of phase in using cylinder recognition (running vehicule)
+222234  b  4.0          27653 -        Failure counter for cylinder recognition
+222235  b  4.0            379 -        Cylinder recognition counter
+222236  b  4.0              0 -        Cylinder recognition counter in idle speed regulation
+222237  b  4.0              0 -        Failure counter for idle speed speed regulation (not confirmed by cylinder recognition for running vehicle)
+222238  b  4.0              0          Counter of success od cylinder recognition in idle speed regulation
+222239  b  4.0          10172 -        Counter of no decision of cylinder recognition
+22223A  b  4.0              0 -        Counter of no decision of cylinder recognition in RR mode
+222422  b  4.0           6.45 kg/h     Amount of air pumped into cylinder
+22FD02  b  4.0   0.0439453125 V        Catalyst exhaust gas upstream proportional oxygen sensor voltage
+22FD03  b  4.0   0.0732421875 V        Catalyst exhaust gas downstream proportional oxygen sensor voltage
+22FD83  b  4.0    1.669921875 V        Intake manifold temperature sensor voltage
+22FD42  b  5.7              0          Context not safety carrier 1.0
+22FD42  b  5.6              0          Context not safety carrier 1.1
+22FD42  b  5.5              0          Context not safety carrier 1.2
+22FD42  b  5.4              0          Context not safety carrier 1.3
+22FD42  b  5.3              0          Context not safety carrier 1.4
+22FD42  b  5.2              0          Context not safety carrier 1.5
+22FD42  b  5.1              0          Context not safety carrier 1.6
+22FD42  b  5.0              0          Context not safety carrier 1.7
+22FD42  b  4.7              0          Context not safety carrier 1.8
+22FD42  b  4.6              0          Context not safety carrier 1.9
+22FD42  b  4.5              0          Context not safety carrier 1.10
+22FD42  b  4.4              0          Context not safety carrier 1.11
+22FD42  b  4.3              0          Context not safety carrier 1.12
+22FD42  b  4.2              0          Context not safety carrier 1.13
+22FD42  b  4.1              0          Context not safety carrier 1.14
+22FD42  b  4.0              0          Context not safety carrier 1.15
+22FD4D  b  5.7              0          Context not safety carrier 2.0
+22FD4D  b  5.6              0          Context not safety carrier 2.1
+22FD4D  b  5.5              0          Context not safety carrier 2.2
+22FD4D  b  5.4              0          Context not safety carrier 2.3
+22FD4D  b  5.3              0          Context not safety carrier 2.4
+22FD4D  b  5.2              0          Context not safety carrier 2.5
+22FD4D  b  5.1              0          Context not safety carrier 2.6
+22FD4D  b  5.0              0          Context not safety carrier 2.7
+22FD4D  b  4.7              0          Context not safety carrier 2.8
+22FD4D  b  4.6              0          Context not safety carrier 2.9
+22FD4D  b  4.5              0          Context not safety carrier 2.10
+22FD4D  b  4.4              0          Context not safety carrier 2.11
+22FD4D  b  4.3              0          Context not safety carrier 2.12
+22FD4D  b  4.2              0          Context not safety carrier 2.13
+22FD4D  b  4.1              0          Context not safety carrier 2.14
+22FD4D  b  4.0              0          Context not safety carrier 2.15
+222520  b  4.0       00000001          DIDs supported in range [$2540 - $2560]
+222540  b  4.0       00000001          DIDs supported in range [$2521 - $2540]
+22223B  b  4.0            336 -        Rephasing counter after cylinder recognition in running vehicle
+222246  b  4.0       -3.09375 N.m      Integral torque correction Idle Speed regulator
+222880  b  4.0       80000000          DIDs supported in range [$2881 - $28A0]
+222881  b  4.0 20.64372783485018 %        Alcohol rate for the after sell
+22F190  b  4.0 db225858585858585858585858585858585858          Value of VIN and CRC data
+22201E  b  4.7    Deactivated          Air conditioning state
+222025  b  4.6    Not pressed          Brake pedal - close active switch state
+222059  b  4.7        Pressed          Clutch pedal - minimum travel switch state - wire
+22206A  b  4.0            315 s        Brake pedal - duration of the close active switch blocked
+22206B  b  4.0            315 s        Brake pedal - duration of the open active switch blocked
+222086  b  4.7        Without          Configuration - GCU (gas control unit)
+22218A  b  4.7  Not activated          Wire PTC1 order
+22218B  b  4.7  Not activated          Wire PTC2 order
+22218C  b  4.7  Not activated          Wire PTC3 order
+22218D  b  4.5 No PTCs activated          Final PTC level
+22218E  b  4.7  Not activated          PTC freeze request
+22218F  b  4.7  Not activated          PTC cut off request
+222192  b  4.7  Not activated          PTC cabin fan state
+222194  b  4.0              0 -        PTC Number of PTC relays
+22287B  b  4.0 12.385748073548486 %        Final alcohol adaptive
+22287C  b  4.0              0 -        Current value of the counter of slow alcohol adaptive computing phases
+22287D  b  4.0              0 %        Low limit of the adaptive
+22287E  b  4.0 59.00053406576638 %        High limit of the adaptive
+22FD43  b  5.7              0          Safety carrier 1.0
+22FD43  b  5.6              0          Safety carrier 1.1
+22FD43  b  5.5              0          Safety carrier 1.2
+22FD43  b  5.4              0          Safety carrier 1.3
+22FD43  b  5.3              0          Safety carrier 1.4
+22FD43  b  5.2              0          Safety carrier 1.5
+22FD43  b  5.1              0          Safety carrier 1.6
+22FD43  b  5.0              0          Safety carrier 1.7
+22FD43  b  4.7              0          Safety carrier 1.8
+22FD43  b  4.6              0          Safety carrier 1.9
+22FD43  b  4.5              0          Safety carrier 1.10
+22FD43  b  4.4              0          Safety carrier 1.11
+22FD43  b  4.3              0          Safety carrier 1.12
+22FD43  b  4.2              0          Safety carrier 1.13
+22FD43  b  4.1              0          Safety carrier 1.14
+22FD43  b  4.0              0          Safety carrier 1.15
+22FD4E  b  5.7              0          Safety Carrier 2.0
+22FD4E  b  5.6              0          Safety Carrier 2.1
+22FD4E  b  5.5              0          Safety Carrier 2.2
+22FD4E  b  5.4              0          Safety Carrier 2.3
+22FD4E  b  5.3              0          Safety Carrier 2.4
+22FD4E  b  5.1              0          Safety Carrier 2.5
+22FD4E  b  5.2              0          Safety Carrier 2.6
+22FD4E  b  5.0              0          Safety Carrier 2.7
+22FD4E  b  4.7              0          Safety Carrier 2.8
+22FD4E  b  4.6              0          Safety Carrier 2.9
+22FD4E  b  4.5              0          Safety Carrier 2.10
+22FD4E  b  4.4              0          Safety Carrier 2.11
+22FD4E  b  4.3              0          Safety Carrier 2.12
+22FD4E  b  4.2              0          Safety Carrier 2.13
+22FD4E  b  4.1              0          Safety Carrier 2.14
+22FD4E  b  4.0              0          Safety Carrier 2.15
+22FD59  b  5.7              0          Safety carrier 3.0
+22FD59  b  5.6              0          Safety carrier 3.1
+22FD59  b  5.5              0          Safety carrier 3.2
+22FD59  b  5.4              0          Safety carrier 3.3
+22FD59  b  5.3              0          Safety carrier 3.4
+22FD59  b  5.2              0          Safety carrier 3.5
+22FD59  b  5.1              0          Safety carrier 3.6
+22FD59  b  5.0              0          Safety carrier 3.7
+22FD59  b  4.7              0          Safety carrier 3.8
+22FD59  b  4.6              0          Safety carrier 3.9
+22FD59  b  4.5              0          Safety carrier 3.10
+22FD59  b  4.4              0          Safety carrier 3.11
+22FD59  b  4.3              0          Safety carrier 3.12
+22FD59  b  4.2              0          Safety carrier 3.13
+22FD59  b  4.1              0          Safety carrier 3.14
+22FD59  b  4.0              0          Safety carrier 3.15
+22FD41  b  9.7              0          ECM mon diagnostics.47
+22FD41  b  9.6              0          ECM mon diagnostics.46
+22FD41  b  9.5              0          ECM mon diagnostics.45
+22FD41  b  9.4              0          ECM mon diagnostics.44
+22FD41  b  9.3              0          ECM mon diagnostics.43
+22FD41  b  9.2              0          ECM mon diagnostics.42
+22FD41  b  9.1              0          ECM mon diagnostics.41
+22FD41  b  9.0              0          ECM mon diagnostics.40
+22FD41  b  8.7              0          ECM mon diagnostics.39
+22FD41  b  8.6              0          ECM mon diagnostics.38
+22FD41  b  8.5              0          ECM mon diagnostics.37
+22FD41  b  8.4              0          ECM mon diagnostics.36
+22FD41  b  8.3              0          ECM mon diagnostics.35
+22FD41  b  8.2              0          ECM mon diagnostics.34
+22FD41  b  8.1              0          ECM mon diagnostics.33
+22FD41  b  8.0              0          ECM mon diagnostics.32
+22FD41  b  7.7              0          ECM mon diagnostics.31
+22FD41  b  7.6              0          ECM mon diagnostics.30
+22FD41  b  7.5              0          ECM mon diagnostics.29
+22FD41  b  7.4              0          ECM mon diagnostics.28
+22FD41  b  7.3              0          ECM mon diagnostics.27
+22FD41  b  7.2              0          ECM mon diagnostics.26
+22FD41  b  7.1              0          ECM mon diagnostics.25
+22FD41  b  7.0              0          ECM mon diagnostics.24
+22FD41  b  6.7              0          ECM mon diagnostics.23
+22FD41  b  6.6              0          ECM mon diagnostics.22
+22FD41  b  6.5              0          ECM mon diagnostics.21
+22FD41  b  6.4              0          ECM mon diagnostics.20
+22FD41  b  6.3              0          ECM mon diagnostics.19
+22FD41  b  6.2              0          ECM mon diagnostics.18
+22FD41  b  6.1              0          ECM mon diagnostics.17
+22FD41  b  6.0              0          ECM mon diagnostics.16
+22FD41  b  5.7              0          ECM mon diagnostics.15
+22FD41  b  5.6              0          ECM mon diagnostics.14
+22FD41  b  5.5              0          ECM mon diagnostics.13
+22FD41  b  5.4              0          ECM mon diagnostics.12
+22FD41  b  5.3              0          ECM mon diagnostics.11
+22FD41  b  5.2              0          ECM mon diagnostics.10
+22FD41  b  5.1              0          ECM mon diagnostics.9
+22FD41  b  5.0              0          ECM mon diagnostics.8
+22FD41  b  4.7              0          ECM mon diagnostics.7
+22FD41  b  4.6              0          ECM mon diagnostics.6
+22FD41  b  4.5              0          ECM mon diagnostics.5
+22FD41  b  4.4              0          ECM mon diagnostics.4
+22FD41  b  4.3              0          ECM mon diagnostics.3
+22FD41  b  4.2              0          ECM mon diagnostics.2
+22FD41  b  4.1              0          ECM mon diagnostics.1
+22FD41  b  4.0              0          ECM mon diagnostics.0
+222166  b  4.7    Not enabled          External controls safety authorization flag
+22219B  b  4.0           0.05 km/h     Maximum vehicle speed to authorize commercial vehicle accessories accelerated idle speed
+22219C  b  4.0 IDVU activated          Detection of a failure that causes commercial vehicle accessories accelerated idle speed deactivation
+222230  b  4.7       Disabled          Boolean to allow increment of Vxx_clu_stal_ctr
+222231  b  4.0            159 -        Counter of stalling of type: clutch, failed starting up, due to the software lock
+222247  b  4.0              0 -        Oscillation detected failure local counter for inlet throttle
+222248  b  4.7    Deactivated          Immobilizer 2 : Failure of coded line
+222249  b  4.7    Deactivated          Immobilizer 2 : ECM is locked
+22224A  b  4.7    Deactivated          Immobilizer 2 : ECM is protected
+22224B  b  4.7    Deactivated          Immobilizer 2 : Failure of EEPROM area
+22224C  b  4.7      Activated          Immobilizer 2 : Secret key learnt
+222260  b  4.0       e0000001          DIDs supported in range [$2261 - $2280]
+222261  b  4.7    Deactivated          Power steering manostat activation
+222560  b  4.0       00000001          DIDs supported in range [$2561 - $2580]
+222580  b  4.0       00000000          DIDs supported in range [$2581 - $25A0]
+223400  b  4.0       00000000          DIDs supported in range [$3401 - $3420]
+222262  b  4.7              0          Activation request solenoid valve of additional fuel tank
+222280  b  4.0       00180000          DIDs supported in range [$2281 - $22A0]
+22285E  b  4.0 1.4999999812500002 °Crk     Maximum ignition timing correction of the slow loop for all the cylinders
+222263  b  4.0              0 %        Activation request pump of additional fuel tank
+222193  b  4.0  Not activated          PTC Cabin fan request detection
+222112  b  4.7    Deactivated          OWE - Boolean to initialise strategies in case of after-sales oil drain
+22228C  b  4.0              0 km       OWE - Vehicle kilometer when the alert appears
+22228D  b  4.0              0 Km       OWE - Total vehicle distance when the oil soot becomes to high stored on EEPROM
+222105  b  4.5  European zone          OWE - Request of change of geographic zone
+2181    b 20.0           22db          CRC
+2181    b  3.0 5858585858585858585858585858585858          V.I.N
+2221A0  b  4.0       00000001          DIDs supported in range [$21A1 - $21C0]
+2221C0  b  4.0       00000001          DIDs supported in range [$21C1 - $21E0]
+2221E0  b  4.0       00000001          DIDs supported in range [$21E1 - $21FF]
+22F440  b  4.0       80000000          DIDs supported in range [$F441 - $F460]
+22F404  b  4.0 31.372551972318618 %        Calculated LOAD value
+22F802  b  5.0 5858585858585858585858585858585858          OBDMID-Vehicle identification number (VIN_Character01 à 17).1
+22F802  b  4.0             01          OBDMID-Vehicle identification number (VIN_Character01 à 17).0
+22F804  b 21.0 32333731303331363452303030303030          OBD calibration identification ( CalibIdent_Character01 à 32).1
+22F804  b  5.0 38323031303630373135          OBD calibration identification ( CalibIdent_Character01 à 32).2
+22F806  b  7.0             13          Calibration verification numbers (CalibVer_Character01 à 04).1
+22F806  b  6.0              0          Calibration verification numbers (CalibVer_Character01 à 04).2
+22F806  b  5.0              0          Calibration verification numbers (CalibVer_Character01 à 04).3
+22F806  b  4.0              1          Calibration verification numbers (CalibVer_Character01 à 04).4
+22F401  b  4.1              1          Number of DTC and MIL lamp Status.0
+22F401  b  5.5      Supported          Number of DTC and MIL lamp Status.10
+22F401  b  5.4  Not supported          Number of DTC and MIL lamp Status.11
+22F401  b  4.0 Vbx_mil_prmt_req = ON or Vbx_mil_flsh_req = ON          Number of DTC and MIL lamp Status.7
+22F401  b  5.7      Supported          Number of DTC and MIL lamp Status.8
+22F401  b  5.6  Not supported          Number of DTC and MIL lamp Status.9
+22F401  b  5.3 Test not complete          Number of DTC and MIL lamp Status.12
+22F401  b  5.2 Test complete or not applicable          Number of DTC and MIL lamp Status.13
+22F401  b  5.1 Test not complete          Number of DTC and MIL lamp Status.14
+22F401  b  5.0 Test complete or not applicable          Number of DTC and MIL lamp Status.15
+22F401  b  6.0             33          Number of DTC and MIL lamp Status.16
+22F401  b  7.7 Test not complete          Number of DTC and MIL lamp Status.17
+22F401  b  7.6 Test complete or not applicable          Number of DTC and MIL lamp Status.18
+22F401  b  7.5 Test complete or not applicable          Number of DTC and MIL lamp Status.19
+22F401  b  7.4 Test complete or not applicable          Number of DTC and MIL lamp Status.20
+22F401  b  7.3 Test complete or not applicable          Number of DTC and MIL lamp Status.21
+22F401  b  7.2 Test not complete          Number of DTC and MIL lamp Status.22
+22F401  b  7.1 Test complete or not applicable          Number of DTC and MIL lamp Status.23
+22F401  b  7.0 Test complete or not applicable          Number of DTC and MIL lamp Status.24
+22F403  b  5.7 Moteur arrêté ou bouclé          Fuel system status (OBD $F403).0
+22F403  b  5.6 Moteur arrêté ou débouclé          Fuel system status (OBD $F403).1
+22F403  b  5.0    deactivated          Fuel system status (OBD $F403).2
+22F403  b  4.0             02          Fuel system status (OBD $F403).3
+22F405  b  4.0           None °C       Engine coolant temperature (OBD $F405)
+22F406  b  4.0 1.0061124523545222 -        Short Term Fuel Trim - Bank 1 (OBD $F406)
+22F407  b  4.0 1.0000000033333334 %        Long Term Fuel Trim - Bank 1 (OBD $F407)
+22F40B  b  4.0             36 kPa      Raw boost pressure from sensor (OBD $F40B)
+22F40C  b  4.0          800.5 rpm      Engine RPM (OBD $F40C)
+22F40D  b  4.0           None km/h     Vehicle speed sensor (OBD $F40D)
+22F40E  b  4.0 1.5000375009375235 °Crk     Ignition timing advance for cylinder 1 (OBD $F40E)
+22F40F  b  4.0             38 °C       Raw manifold air temperature sensor
+22F411  b  4.0 13.725490196078432 %        Absolute throttle position (OBD $F411)
+22F414  b  4.0           8833 -        Oxygen sensor output voltage and short term fuel trim
+22F415  b  4.0          18688 -        Oxygen downstream sensor output voltage
+22F41C  b  4.0             29          OBD requirements to wich vehicle is designed (OBD $F41C)
+22F421  b  4.0            150 km       Distance travelled while MIL is activated (OBD $F421)
+22F430  b  4.0             31 -        Number of warm-ups since diagnostic trouble codes cleared (OBD $F430)
+22F431  b  4.0            855 km       Distance travelled since diagnostic trouble codes cleared (OBD $F431)
+22F441  b  4.0              0          PID_$F441.00
+22F441  b  5.5      Supported          PID_$F441.10
+22F441  b  5.4  Not supported          PID_$F441.11
+22F441  b  5.7      Supported          PID_$F441.08
+22F441  b  5.6  Not supported          PID_$F441.09
+22F441  b  5.3 Test not complete          PID_$F441.12
+22F441  b  5.2 Test complete or not applicable          PID_$F441.13
+22F441  b  5.1 Test not complete          PID_$F441.14
+22F441  b  5.0 Test complete or not applicable          PID_$F441.15
+22F441  b  6.0             33          PID_$F441.16
+22F441  b  7.7 Test not complete          PID_$F441.17
+22F441  b  7.6 Test complete or not applicable          PID_$F441.18
+22F441  b  7.5 Test complete or not applicable          PID_$F441.19
+22F441  b  7.4 Test complete or not applicable          PID_$F441.20
+22F441  b  7.3 Test complete or not applicable          PID_$F441.21
+22F441  b  7.2 Test not complete          PID_$F441.22
+22F441  b  7.1 Test complete or not applicable          PID_$F441.23
+22F441  b  7.0 Test complete or not applicable          PID_$F441.24
+22EF02  b  4.0            304 -        DTC that caused required freeze frame data storage (OBD $EF02)
+22EF03  b  5.7 Stored richness regulation condition          Fuel system status (OBD $EF03).0
+22EF03  b  4.0             02          Fuel system status (OBD $EF03).3
+22EF03  b  5.0            N/A          Fuel system status (OBD $EF03).2
+22EF03  b  5.6 No stored richness regulation condition.          Fuel system status (OBD $EF03).1
+22EF04  b  4.0 38.03921568627451 %        Calculated LOAD value (OBD $EF04)
+22EF05  b  4.0             33 °C       Engine coolant temperature (OBD $EF05)
+22EF06  b  4.0        23.4375 %        Short Term Fuel Trim - Bank 1 (OBD $EF06)
+22EF07  b  4.0      -11.71875 %        Long Term Fuel Trim - Bank 1 (OBD $EF07)
+22EF0B  b  4.0             40 kPa      Intake Manifold Absolute Pressure (OBD $EF0B)
+22EF0C  b  4.0           1007 rpm      Engine RPM (OBD $EF0C)
+22EF0D  b  4.0              0 km/h     Vehicle speed sensor (OBD $EF0D)
+22EF0F  b  4.0             32 °C       Intake Air Temperature ($EF0F)
+22EF31  b  4.0             42 km       Distance travelled since diagnostic trouble codes cleared (OBD $EF31)
+22F601  b  4.0             10          OBDMID-Oxygen sensor diagnostic for service $06 (OBD $F601).1
+22F601  b  5.0             16          OBDMID-Oxygen sensor diagnostic for service $06 (OBD $F601).2
+22F601  b  6.0              0          OBDMID-Oxygen sensor diagnostic for service $06 (OBD $F601).3
+22F601  b  8.0              0          OBDMID-Oxygen sensor diagnostic for service $06 (OBD $F601).4
+22F601  b 10.0              0          OBDMID-Oxygen sensor diagnostic for service $06 (OBD $F601).5
+22F621  b  4.0             10          OBDMID-Catalyst diagnostic for Service $06 (OBD $F621).1
+22F621  b  5.0             36          OBDMID-Catalyst diagnostic for Service $06 (OBD $F621).2
+22F621  b  6.0              0          OBDMID-Catalyst diagnostic for Service $06 (OBD $F621).3
+22F621  b  8.0              0          OBDMID-Catalyst diagnostic for Service $06 (OBD $F621).4
+22F621  b 10.0              0          OBDMID-Catalyst diagnostic for Service $06 (OBD $F621).5

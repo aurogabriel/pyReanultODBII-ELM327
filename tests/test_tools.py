@@ -207,6 +207,42 @@ def test_refused_rival_reads_sink_a_rival(monkeypatch):
     assert ddt_fit.fit_one(None, None, rival, [own])["tested"] < ddt_fit.MIN_TESTED
 
 
+FAKE_VIN = "9ABCD12E3FG456789"   # synthetic, not the car's
+
+
+def test_sanitize_masks_every_vin_form():
+    import sanitize_car_data as s
+    h = FAKE_VIN.encode().hex().upper()
+    rev = FAKE_VIN[::-1].encode().hex().upper()
+    snap = {"local_ids": {"81": {"ok": True, "payload": "6181" + h + "22DB",
+                                 "raw": "7E8101361814142\n7E821" + h[10:24]}},
+            "dids": {"F190": {"ok": True, "payload": "62F190DB22" + rev, "raw": "x"},
+                     "2001": {"ok": True, "payload": "6220010D31", "raw": "7E80562200101"}}}
+    clean = s.sanitize_json(snap, FAKE_VIN)
+    text = json.dumps(clean)
+    assert not s.leaks(text, FAKE_VIN)
+    assert clean["dids"]["2001"] == snap["dids"]["2001"]          # unrelated data untouched
+    assert clean["local_ids"]["81"]["raw"].startswith("[raw frames removed")
+    assert clean["local_ids"]["81"]["payload"].endswith("22DB")   # CRC kept
+
+
+def test_sanitize_log_drops_split_vin_frames():
+    import sanitize_car_data as s
+    h = " ".join(f"{b:02X}" for b in FAKE_VIN.encode())
+    log = ("12:00 >> 0902\n12:00 << 7E8 10 14 49 02 01 " + h[:8] + "\n12:00 << 7E8 21 " + h[9:29] +
+           "\n12:01 >> 010C\n12:01 << 7E8 04 41 0C 0C 80\n")
+    clean = s.sanitize_log(log, FAKE_VIN)
+    assert not s.leaks(clean, FAKE_VIN)
+    assert "7E8 04 41 0C 0C 80" in clean and clean.count("[VIN frame removed]") == 2
+
+
+def test_sanitize_leak_scan_catches_fragments():
+    import sanitize_car_data as s
+    assert s.leaks("serial " + FAKE_VIN[3:10], FAKE_VIN)
+    assert s.leaks(FAKE_VIN[::-1].encode().hex()[4:20], FAKE_VIN)
+    assert not s.leaks("6220010D31 7E80562200101", FAKE_VIN)
+
+
 def test_obd_refs_from_fixture():
     snap = json.loads(FIXTURE.read_text(encoding="utf-8"))
     refs = ddt_fit.obd_refs(snap)
