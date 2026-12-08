@@ -247,3 +247,21 @@ def test_obd_refs_from_fixture():
     snap = json.loads(FIXTURE.read_text(encoding="utf-8"))
     refs = ddt_fit.obd_refs(snap)
     assert refs["rpm"] == 800.0 and refs["coolant"] == 61 and refs["iat"] == 31 and refs["map_kpa"] == 39
+
+
+def test_drive_dtc_decoders_on_captured_replies():
+    # 2026-12-07 captures: 03 -> 7E8 04 43 01 01 30, 07 -> 47 01 01 30, 0101 -> 41 01 81 55 21 21
+    from live_logger import decode_dtcs, decode_mil
+    assert decode_dtcs("43010130") == "P0130"
+    assert decode_dtcs("47010130") == "P0130"
+    assert decode_dtcs("4302013003250000") == "P0130 P0325"
+    assert decode_dtcs("4300") == ""
+    assert decode_dtcs(None) == "" and decode_dtcs("7F0312") == ""
+    assert decode_mil("4101815521 21".replace(" ", "")) == "MIL on, 1 DTC"
+    assert decode_mil("4101000000") == "MIL off, 0 DTC"
+    assert decode_mil("") == ""
+
+
+def test_drive_requests_are_read_only():
+    from live_logger import DRIVE_PIDS, DTC_REQS, DEFAULT_DIDS
+    assert all(classify(r) is None for r in DRIVE_PIDS + DTC_REQS + DEFAULT_DIDS)

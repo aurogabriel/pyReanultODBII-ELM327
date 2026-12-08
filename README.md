@@ -37,6 +37,20 @@ cd tools
 ..\.venv\Scripts\python.exe ddt_fit.py decode V42_2A_56_V05_20121127T094220.json ..\logs\snapshots\<snap>.json
 ```
 
+**Car Studio (UI):** ao vivo + gráficos + DTCs + todos os campos V42 + sessões gravadas /
+*live view, charts, DTCs, every V42 field, recorded sessions*:
+
+```
+cd studio
+..\.venv\Scripts\python.exe run.py
+```
+
+- Grava o mesmo CSV do `live_logger.py --drive` em `logs/` (mais `battery_V` e `mark`); os dois
+  não podem usar a porta ao mesmo tempo. *Writes the same CSV as `live_logger.py --drive` to
+  `logs/` (plus `battery_V` and `mark`); the two cannot share the port.*
+- Logs de diagnóstico do app / *app diagnostics*: `%USERPROFILE%\.car-studio\` (`startup.log`,
+  `crash.log`, `faults.log`).
+
 **Regras / rules:**
 - Só leitura por padrão: escrita, reset, programação e acesso de segurança nunca são enviados.
   Sessão, atuadores e apagar DTC exigem flag explícita.
