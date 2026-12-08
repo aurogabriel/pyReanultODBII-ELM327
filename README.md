@@ -13,7 +13,6 @@
 ```
 git clone https://github.com/aurogabriel/pyReanultODBII-ELM327
 cd pyReanultODBII-ELM327
-git checkout feature/real-car-data
 python tools/setup_pc.py --db "<caminho>\ecu 6897 ECU.zip" --ddt4all "<caminho>\ddt4all-master" --port COM6
 ```
 

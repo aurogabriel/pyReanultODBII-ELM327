@@ -202,8 +202,7 @@ useful only if the button request does not reach the ECU.
 
 ## 9. Continuing on another PC
 
-1. `git clone https://github.com/aurogabriel/pyReanultODBII-ELM327` and
-   `git checkout feature/real-car-data`.
+1. `git clone https://github.com/aurogabriel/pyReanultODBII-ELM327` (everything is on `main`).
 2. **Copy by hand** (not in git):
    - the DDT database `ecu 6897 ECU.zip` (third-party: never commit it);
    - the ddt4all folder (`ddt4all-master`).
