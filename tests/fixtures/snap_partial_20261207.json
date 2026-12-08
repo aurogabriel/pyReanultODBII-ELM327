@@ -1,0 +1,60 @@
+{
+ "label": "fixture_partial_20261207",
+ "time": "20261207_185115",
+ "port": "COM6",
+ "note": "Built from elm_20261207_185115.log; VIN bytes in 2181 masked with ASCII '0'. Reference PIDs from logs\\elm_20261207_185011.log (same session, ~3 min earlier). 22F190 VIN masked the same way.",
+ "ref_pids": {
+  "0104": "410457",
+  "0105": "410565",
+  "0106": "41067300",
+  "0107": "410780",
+  "010B": "410B27",
+  "010C": "410C0C80",
+  "010D": "410D00",
+  "010E": "410E3F",
+  "010F": "410F47",
+  "0111": "411124",
+  "0114": "41145C73",
+  "0115": "41154900",
+  "0142": null
+ },
+ "local_ids": {
+  "80": {
+   "ok": true,
+   "payload": "6180333136345206474C343135343352002A4700608001010188",
+   "raw": ""
+  },
+  "81": {
+   "ok": true,
+   "payload": "6181303030303030303030303030303030303022DB",
+   "raw": ""
+  },
+  "82": {
+   "ok": true,
+   "payload": "6182900000E800F0FFFFFFFFFFFFF0FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "raw": ""
+  },
+  "83": {
+   "ok": false,
+   "payload": "7F2112",
+   "raw": ""
+  }
+ },
+ "dids": {
+  "F190": {
+   "ok": true,
+   "payload": "62F190DB223030303030303030303030303030303030",
+   "raw": ""
+  },
+  "F187": {
+   "ok": false,
+   "payload": "7F2212",
+   "raw": ""
+  },
+  "F188": {
+   "ok": false,
+   "payload": "7F2212",
+   "raw": ""
+  }
+ }
+}

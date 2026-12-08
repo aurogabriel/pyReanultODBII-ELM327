@@ -38,3 +38,16 @@ build_error.txt
 # OS
 .DS_Store
 Thumbs.db
+
+# Car logs and snapshots contain the VIN
+/logs/
+/snapshots/
+# car_data/ holds VIN-masked copies made by tools/sanitize_car_data.py: committed,
+# including their logs (overrides *.log above)
+!car_data/**/*.log
+# Third-party DDT ECU database: local use only, never committed
+*.zip
+ddt_db/
+# Per-PC settings written by tools/setup_pc.py (paths, COM port)
+local_config.json
+.venv/
