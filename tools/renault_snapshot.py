@@ -19,6 +19,7 @@ import pathlib
 import re
 import sys
 
+import local_config
 from elm_probe import LOG_DIR, Elm, classify
 
 SNAP_DIR = LOG_DIR / "snapshots"
@@ -71,13 +72,15 @@ def store_key(req: str) -> tuple[str, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", required=True)
+    ap.add_argument("--port", default=local_config.get("port"), help="default: local_config.json")
     ap.add_argument("--baud", type=int, default=38400)
     ap.add_argument("--label", required=True, help="engine state, e.g. cold_idle, warm_idle, rev2000")
     src = ap.add_mutually_exclusive_group()
     src.add_argument("--ids-from", help="previous snapshot: only re-read the requests that answered there")
     src.add_argument("--reads", help="text file of 21xx / 22xxxx requests (e.g. from ddt_fit.py reads)")
     a = ap.parse_args()
+    if not a.port:
+        ap.error(f"no COM port: {local_config.HINT}")
 
     if not re.fullmatch(r"[A-Za-z0-9_\-]+", a.label):
         ap.error("label: letters, digits, _ and - only")

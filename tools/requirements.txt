@@ -1,0 +1,9 @@
+# Car tools (tools/). Installed by setup_pc.py.
+pyserial>=3.5
+pytest>=8
+# bt_pair.py only (Windows Bluetooth pairing)
+winrt-runtime>=3; sys_platform == "win32"
+winrt-Windows.Devices.Bluetooth>=3; sys_platform == "win32"
+winrt-Windows.Devices.Enumeration>=3; sys_platform == "win32"
+winrt-Windows.Foundation>=3; sys_platform == "win32"
+winrt-Windows.Foundation.Collections>=3; sys_platform == "win32"

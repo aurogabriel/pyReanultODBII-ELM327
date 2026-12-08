@@ -30,6 +30,8 @@ import types
 import unicodedata
 import zipfile
 
+import local_config
+
 CACHE = pathlib.Path(__file__).resolve().parent.parent / "logs" / "ddt_candidates.json"
 
 # Engine ECU functional address in Renault diagnostics.
@@ -351,8 +353,10 @@ def fit_one(EcuFile, zf, cand: dict, snaps: list[dict]) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", required=True, help="DDT4all ECU database zip")
-    ap.add_argument("--ddt4all", required=True, help="ddt4all 'src' directory")
+    ap.add_argument("--db", default=local_config.get("db"),
+                    help="DDT4all ECU database zip (default: local_config.json)")
+    ap.add_argument("--ddt4all", default=local_config.get("ddt4all"),
+                    help="ddt4all 'src' directory (default: local_config.json)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("scan")
     f = sub.add_parser("fit", help="rank definitions; give every sweep of the same ECU so their reads combine")
@@ -365,6 +369,10 @@ def main() -> int:
     r.add_argument("definition")
     r.add_argument("out")
     a = ap.parse_args()
+    if not a.db:
+        ap.error(f"no DDT database zip: {local_config.HINT}")
+    if a.cmd in ("fit", "decode") and not a.ddt4all:
+        ap.error(f"no ddt4all src directory: {local_config.HINT}")
 
     if a.cmd == "scan":
         c = scan(a.db)

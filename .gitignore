@@ -48,3 +48,6 @@ Thumbs.db
 # Third-party DDT ECU database: local use only, never committed
 *.zip
 ddt_db/
+# Per-PC settings written by tools/setup_pc.py (paths, COM port)
+local_config.json
+.venv/

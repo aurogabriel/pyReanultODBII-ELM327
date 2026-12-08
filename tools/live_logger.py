@@ -15,6 +15,7 @@ import datetime as dt
 import sys
 import time
 
+import local_config
 from elm_probe import LOG_DIR, Elm, classify
 from renault_snapshot import SETUP as SNAP_SETUP, payload
 
@@ -69,13 +70,15 @@ def decode_obd(pid: str, p: str | None) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", required=True)
+    ap.add_argument("--port", default=local_config.get("port"), help="default: local_config.json")
     ap.add_argument("--baud", type=int, default=38400)
     ap.add_argument("--label", default="live")
     ap.add_argument("--minutes", type=float, default=20.0, help="stop after this many minutes")
     ap.add_argument("--pids", nargs="*", default=DEFAULT_PIDS)
     ap.add_argument("--dids", nargs="*", default=DEFAULT_DIDS)
     a = ap.parse_args()
+    if not a.port:
+        ap.error(f"no COM port: {local_config.HINT}")
 
     reqs = [r.upper() for r in a.pids + a.dids]
     bad = [(r, why) for r in reqs if (why := classify(r))]

@@ -21,6 +21,8 @@ import time
 import serial
 from serial.tools import list_ports
 
+import local_config
+
 LOG_DIR = pathlib.Path(__file__).resolve().parent.parent / "logs"
 
 # Safety tiers. Every command sent to the car goes through classify().
@@ -151,7 +153,8 @@ class Elm:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port")
+    ap.add_argument("--port", default=local_config.get("port"),
+                    help="COM port (default: local_config.json)")
     ap.add_argument("--baud", type=int, default=38400)
     ap.add_argument("--list", action="store_true")
     ap.add_argument("action", nargs="?", choices=["probe", "send"])
@@ -166,8 +169,10 @@ def main() -> int:
         for p in list_ports.comports():
             print(p.device, "|", p.description, "|", p.hwid)
         return 0
-    if not a.port or not a.action:
-        ap.error("--port and an action are required")
+    if not a.action:
+        ap.error("an action is required: probe or send")
+    if not a.port:
+        ap.error(f"no COM port: {local_config.HINT}")
 
     cmds = PROBE_SEQUENCE if a.action == "probe" else a.commands
     perms = dict(allow_session=a.allow_session, allow_actuators=frozenset(a.allow_actuator),

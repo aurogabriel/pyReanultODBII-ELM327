@@ -202,15 +202,31 @@ useful only if the button request does not reach the ECU.
 
 ## 9. Continuing on another PC
 
-1. `git clone` and check out `feature/real-car-data`.
-2. `pip install pyserial pytest`, then `python -m pytest tests` (89 tests, no hardware).
-3. Pair the adapter ("OBDII", PIN 1234) and note its COM port:
-   `python tools/bt_pair.py scan`.
-4. **Not in git:** copy these by hand.
-   - The DDT database `ecu 6897 ECU.zip`. Third-party: never commit it.
-   - The ddt4all source tree: `ddt4all-master/ddt4all-master/src`. Only `ddt_fit.py` needs these
-     two; live logging and sweeps do not.
-5. New raw logs land in `logs/`. Copy them to `car_data/` with `tools/sanitize_car_data.py`
+1. `git clone https://github.com/aurogabriel/pyReanultODBII-ELM327` and
+   `git checkout feature/real-car-data`.
+2. **Copy by hand** (not in git):
+   - the DDT database `ecu 6897 ECU.zip` (third-party: never commit it);
+   - the ddt4all folder (`ddt4all-master`).
+   Only `ddt_fit.py` needs these two. Logging and sweeps work without them.
+3. Pair the adapter ("OBDII", PIN 1234): `python tools/bt_pair.py scan`, then
+   `pair OBDII 1234`. This needs the winrt packages, so run it after step 4, or let step 4 find
+   the port.
+4. Run the one-time setup with any Python 3.10+:
+   ```
+   python tools/setup_pc.py --db "<path>/ecu 6897 ECU.zip" --ddt4all "<path>/ddt4all-master" --port COM6
+   ```
+   Use `--find-port` instead of `--port` to probe for the ELM327; the adapter must be powered.
+   The setup:
+   - creates `.venv/` and installs `tools/requirements.txt`;
+   - finds ddt4all's `src` by itself;
+   - checks that the database decodes the committed sweep (coolant 64.7 °C);
+   - writes the git-ignored `local_config.json` and runs the tests.
+
+   **No code is edited.** Every tool then reads its `--db`, `--ddt4all` and `--port` defaults
+   from `local_config.json`.
+5. From then on use `.venv\Scripts\python.exe`, e.g. `cd tools` and then
+   `..\.venv\Scripts\python.exe elm_probe.py send ATZ 0100`.
+6. New raw logs land in `logs/`. Copy them to `car_data/` with `tools/sanitize_car_data.py`
    before committing.
-6. Read this document first, then [data_dictionary.md](data_dictionary.md). §6 lists the
+7. Read this document first, then [data_dictionary.md](data_dictionary.md). §6 lists the
    next steps.
