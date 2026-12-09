@@ -7,11 +7,22 @@ both lambda sensors were replaced.
 **Owner's working view:** the lambda fault is a symptom, not the cause. The data so far neither
 confirms nor rules this out (see §5).
 
-Last updated: 2026-12-08, evening (session 02: two road tests, the ECU's P0130 record, A/C test,
+Last updated: 2026-12-09, morning (cold-start test). Before that: 2026-12-08, evening (session 02: two road tests, the ECU's P0130 record, A/C test,
 extended-session reads, routine and output tests, fast O2 and knock logs, CAN scan, phase counters).
 Detail for every value is in [data_dictionary.md](data_dictionary.md).
 
-**Where it stands (2026-12-08 evening):**
+**Where it stands (2026-12-09 morning):**
+- **P0130 is set on a cold start, before the sensor lights off** (F28). Cold soak, 30 °C: the ECU
+  goes into closed loop 11–28 s after the start while the upstream sensor still rests at the bias
+  voltage (360–470 mV); it starts switching about 53 s after the heater comes on. The code went
+  from not pending to pending within the first 2 min. **Main lead now: sensor / heater light-off
+  too slow (H2, H5).** Next: heater resistance and supply, sensor part number (A3, O1).
+- **Wiring and connector are not the cause** (F29): heavy wiggling with the engine running gave a
+  clean signal in all 40 samples (H1 weakened).
+- **Thermostat confirmed stuck open** (F30): upper radiator hose warm at 56 °C coolant; coolant
+  and intake air both 30 °C after the night, so the coolant sensor is fine.
+
+Earlier summary (2026-12-08 evening):
 - **P0130 is an electrical "circuit open" fault.** At each failure the ECU saw the upstream
   signal resting at about 360–440 mV, the voltage it puts on the wire itself when nothing drives
   it. H1 (wiring/connector) and H2 (sensor not hot enough to produce a signal) fit; a truly lean
@@ -73,6 +84,7 @@ Detail for every value is in [data_dictionary.md](data_dictionary.md).
 | 2026-12-08 20:53 | Ignition confirmed on: output tests and routine 0A again (refused); pump test in the default session | `elm_20261208_205353.log`, `_205418` |
 | 2026-12-08 20:56 | Phase recognition counters re-read | `elm_20261208_205627.log` |
 | 2026-12-08 20:59 | Catalyst road test, 25 min | `live_20261208_205918_cata.csv` |
+| 2026-12-09 08:33 | Cold soak: A0 read (ignition on), cold start, 19 min idle with wiggle test; service 19 afterwards | `live_20261209_083345_cold_idle.csv`, `elm_20261209_083328.log`, `elm_20261209_085303.log` |
 
 Session 01 found:
 - ECU identified as Valeo **V42** (label + DID sweep).
@@ -120,6 +132,10 @@ Session 02 (evening) found:
 | F25 | CAN scan, ignition on: only the engine ECU (7E0/7E8) answers. 740, 742, 743, 744, 745 (UCH), 74B, 74D, 7E1 and 7E2: NO DATA to `3E01` and `2180`. The body module and the rest are on the K-line, which this adapter does not reach (pin 15 open). This clone also rejects `ATFCSM1`. | measured |
 | F26 | Phase recognition counters re-read (ignition on, about 16 km and 7–8 starts after session 01; distance since clear `0131` = 871 km): crank-sync losses `222162` **649** (same), recognition failures `222234` **27 655** (+2), successes `222235` **379** (same), no decision `222239` **10 174** (+2), rephasings `22223B` **336** (same); `222233` 535, `222237` 0. **The counts are old; the fault is not active now.** | measured |
 | F27 | **Catalyst road test** (24.8 min, up to 109 km/h, `live_20261208_205918_cata.csv`, 1.5 s per sample): in the two steady 45 s windows (60–70 km/h, closed loop) the upstream crossed 450 mV 11 and 13 times while the **downstream crossed 4 and 0 times, mean 615–619 mV, SD 35–88 mV**: the catalyst stores oxygen. Over the whole trip, with speed changes, the ratio of crossings is about 0.6, which transients and the slow sampling inflate. Coolant again fell to **64 °C at 60–100 km/h** and came back to 84 °C only in town traffic (F12). P0130 still stored and pending, no new code. | measured |
+| F28 | **Cold start 2026-12-09** (overnight soak; coolant 30 °C, intake air 30 °C, battery 12.2 V engine off; samples every 2.4 s). Start at 39 s, heater PWM `22244B` 191→231 (about 90 %). **Closed loop at 50 s and from 67 s (coolant 32–34 °C) while the upstream O2 rests at 356–468 mV**; first real switching (229 ↔ 708 mV) at about 92 s, i.e. ~53 s after the heater came on. Pending DTCs (mode 07): **none at 08:33:48, P0130 at 08:35:49**. Heater strategy `222506` "cold sensor" through the whole 19 min. A healthy heated sensor usually lights off in 20–30 s. | measured |
+| F29 | **Wiggle test, engine at idle, sensor live** (08:35:49–08:37:25, 40 samples): the owner's helper moved the upstream connector and wire hard; signal 107–869 mV throughout, no rest at bias, no drop to 0. | measured |
+| F30 | Thermostat: upper radiator hose warm at **56 °C** (5 min after the start). Idle warm-up 30 → 89 °C in 19 min; radiator fan not on by 89–90 °C. Dashboard gauge: 2 of 10 bars from 55 to 81 °C, 4 bars at 85 °C. | owner + measured |
+| F31 | Service 19 after the cold start: P0130-13 status **0xAE** (failed this operation cycle, pending, confirmed, MIL); occurrence counter `84` **0x40 = 64** (60 on 2026-12-08 20:15); last disappear `85` **174 943 km**; first appear `87` 174 044 km (same). The full `1902FF` list (36 monitored DTCs) has **only P0130-13 failed**; P0325 (knock) and P0420 (catalyst) not failed, P0420 test not completed. The `80` reply was lost to a late frame; `190401300901` now returns no snapshot. | measured |
 
 ## 4. Discarded or weakened
 
@@ -143,8 +159,8 @@ The order is not a ranking. Each row has the test that would confirm or discard 
 
 | ID | Hypothesis | For | Against | Test (cheapest first) |
 |---|---|---|---|---|
-| H1 | **Signal path fault:** connector, wiring, signal ground or ECU input of the upstream sensor. **Strong.** | Recurs after two sensor replacements; intermittent (60 occurrences, passes on other days); **failure type "circuit open" with the signal at the bias voltage** (F9, F10) | Signal fine through two road tests (F11) | ~~(a) failure type~~ done: circuit open. (b) **Wiggle the harness while logging `222449` at ~1 Hz at idle, cold and warm** (§6 step A2). (c) Measure signal ground, sensor connector to ECU ground. |
-| H2 | **Sensor not hot enough to produce a signal:** heater circuit, heater supply, ageing element or the heater strategy. A cold zirconia element gives no voltage, which the ECU cannot tell from an open circuit. **Strong.** | Heater commanded 90–100 % in all three P0130 snapshots, yet the signal rested at bias (F10); two snapshots at idle with a cool engine (31 and 57 °C); strategy "cold sensor" for 7.7 min and never "hot" (F15) | No heater DTC (P0135, device 0x0135); sensor healthy at warm idle (F20) | (a) Cold-start log of `22244B`, `222506`, `222507`, `222449` at ~1 Hz: time from start to a live signal (§6 A1). (b) **Heater resistance (cold) and 12 V supply at the connector.** ~~(c) Routine 0A~~: refused by the ECU (F22). |
+| H1 | **Signal path fault:** connector, wiring, signal ground or ECU input of the upstream sensor. **Weakened by F29** (wiggle test clean). | Recurs after two sensor replacements; intermittent (60 occurrences, passes on other days); **failure type "circuit open" with the signal at the bias voltage** (F9, F10) | Signal fine through two road tests (F11) | ~~(a) failure type~~ done: circuit open. (b) **Wiggle the harness while logging `222449` at ~1 Hz at idle, cold and warm** (§6 step A2). (c) Measure signal ground, sensor connector to ECU ground. |
+| H2 | **Sensor not hot enough to produce a signal:** heater circuit, heater supply, ageing element or the heater strategy. A cold zirconia element gives no voltage, which the ECU cannot tell from an open circuit. **Main lead (F28): the code sets on a cold start before the sensor lights off.** | Heater commanded 90–100 % in all three P0130 snapshots, yet the signal rested at bias (F10); two snapshots at idle with a cool engine (31 and 57 °C); strategy "cold sensor" for 7.7 min and never "hot" (F15) | No heater DTC (P0135, device 0x0135); sensor healthy at warm idle (F20) | (a) Cold-start log of `22244B`, `222506`, `222507`, `222449` at ~1 Hz: time from start to a live signal (§6 A1). (b) **Heater resistance (cold) and 12 V supply at the connector.** ~~(c) Routine 0A~~: refused by the ECU (F22). |
 | H3 | **Truly lean when cold:** intake leak that closes when warm, low fuel pressure, cold-start system, injector delivery. **Weakened** (§4). | Freeze frame STFT +23 % at 33 °C, in closed loop | The failure signature is bias voltage, not lean (F10); STFT −2 to +6 % on a 36 °C start (F11) | Only if H1, H2 and H10 are cleared: smoke test cold, fuel pressure gauge. |
 | H4 | **Exhaust leak upstream of the sensor.** **Weakened** (§4). | Classic cold-only false-lean pattern | Same as H3; 0 mV on all 19 fuel cuts | Look for soot at the manifold gasket and flex joint during any physical check. |
 | H5 | **Wrong replacement sensor:** type, heater resistance or connector not matching the original | Fault survived two replacements | Switches normally when warm | The brand and part number are unknown to the owner. They are usually etched on the sensor's metal body near the hex, not on the harness, and the upstream one needs cleaning to read. Functional tests instead: (a) heater resistance cold at the sensor connector; the spec for the original part is unknown (find the Renault part number first); (b) 4 wires matching the car connector; (c) cold-start log: time for `222506` to leave "cold sensor" and the `22244B` PWM; (d) routine 0A. |
@@ -191,9 +207,9 @@ night (cold soak).
 
 | # | Step | How | Answers |
 |---|---|---|---|
-| A0 | **Cold-soak sensor check**, ignition ON, engine OFF | `elm_probe.py send ATZ ATE0 ATL0 ATS0 ATH1 ATSP6 ATCAF1 ATSH7E0 ATCRA7E8 ATRV 0105 010F 0131` | Coolant (0105) and intake air (010F) should agree with each other and with the outside air within a few °C. Coolant far lower → **coolant sensor fault** instead of the thermostat (F12). Also resting battery and the distance since clear. |
-| A1 | **Cold start, fast log from the first second**, then 20 min of idle, parked | Start the logger before cranking: `live_logger.py --label cold_idle --minutes 25 --dtc-every 120 --pids 0103 0105 010F 010C 0106 0107 --dids 222449 22244B 222506 222507 22204A` (about 2–3 s per cycle) | **Time from start to a live O2 signal** and to "hot" heater strategy (H2); whether idle alone reaches 85–95 °C and when the radiator fan starts (F12; fan at 63 °C?); trims cold (H3) |
-| A2 | **Wiggle test, cold**, in the first minutes of A1 while the exhaust is still cool | Engine idling, parking brake on. A helper moves the **upstream sensor connector and its wire** slowly, section by section, while saying where; the log runs as in A1 | Signal dropping to **≈ 360–440 mV** (bias) or to 0 while moving one spot → **H1 found**. Note the clock time of each spot. |
+| A0 | **Done (F28): coolant = intake air = 30 °C.** Cold-soak sensor check, ignition ON, engine OFF | `elm_probe.py send ATZ ATE0 ATL0 ATS0 ATH1 ATSP6 ATCAF1 ATSH7E0 ATCRA7E8 ATRV 0105 010F 0131` | Coolant (0105) and intake air (010F) should agree with each other and with the outside air within a few °C. Coolant far lower → **coolant sensor fault** instead of the thermostat (F12). Also resting battery and the distance since clear. |
+| A1 | **Done (F28).** Cold start, fast log from the first second, then 20 min of idle, parked | Start the logger before cranking: `live_logger.py --label cold_idle --minutes 25 --dtc-every 120 --pids 0103 0105 010F 010C 0106 0107 --dids 222449 22244B 222506 222507 22204A` (about 2–3 s per cycle) | **Time from start to a live O2 signal** and to "hot" heater strategy (H2); whether idle alone reaches 85–95 °C and when the radiator fan starts (F12; fan at 63 °C?); trims cold (H3) |
+| A2 | **Done (F29): clean.** Wiggle test, cold, in the first minutes of A1 while the exhaust is still cool | Engine idling, parking brake on. A helper moves the **upstream sensor connector and its wire** slowly, section by section, while saying where; the log runs as in A1 | Signal dropping to **≈ 360–440 mV** (bias) or to 0 while moving one spot → **H1 found**. Note the clock time of each spot. |
 | A3 | Heater resistance (cold) and 12 V heater supply at the sensor connector; signal ground continuity to the ECU | Multimeter, engine off, connector unplugged; supply with ignition ON | H2 (heater open / high resistance, no supply), H1 (ground). The spec needs the sensor's part number (O1). |
 | A4 | ~~Routine 0A~~ | Refused by the ECU (F22); A3 measures the heater instead | — |
 | A5 | **After the thermostat is replaced:** repeat a road test, then read `1902FF`, `190601301384` (occurrence counter, 60 now) and PID 01 readiness | as road test 2; elm_probe as in step 1 | H10: coolant should hold 85–95 °C; O2/catalyst monitors should complete; the counter should stop growing |
@@ -202,9 +218,9 @@ night (cold soak).
 
 | # | Step | How | Answers |
 |---|---|---|---|
-| B1 | Coolant sensor vs thermostat | A0 | Which part to replace |
-| B2 | Upper radiator hose by hand during A1 | Warm within the first minutes → coolant already flowing through the radiator → thermostat open | Confirms F12 without the ECU |
-| B3 | Dashboard gauge vs `0105` | Note the gauge during A1 | Cluster and ECU agree? |
+| B1 | **Done: thermostat** (F28, F30). Coolant sensor vs thermostat | A0 | Which part to replace |
+| B2 | **Done: warm at 56 °C** (F30). Upper radiator hose by hand during A1 | Warm within the first minutes → coolant already flowing through the radiator → thermostat open | Confirms F12 without the ECU |
+| B3 | **Done** (F30). Dashboard gauge vs `0105` | Note the gauge during A1 | Cluster and ECU agree? |
 
 **C. A/C (§7).** C1: workshop with a manifold gauge set (low **and** high side) and a leak
 search (UV dye or nitrogen). No ECU step left.
@@ -241,7 +257,9 @@ Not needed to close P0130; useful for the fans (F12) and as a second view of the
 
 | When | Steps | Needs |
 |---|---|---|
-| **Next morning, cold soak (car not run since the night)** | A0 (ignition on, engine off, 10 s), then A1 + A2 + B2 + B3 together (start, 20–25 min idle, wiggle the O2 connector and wire in the first minutes, hand on the upper hose, note the gauge) | A helper for A2; laptop + adapter |
+| ~~Next morning, cold soak~~ | **Done 2026-12-09** (F28–F31) | — |
+| **Next, engine cold** | A3: heater resistance and 12 V supply at the upstream connector; O1: part number etched on the sensor | Multimeter |
+| Engine warm, laptop charged | Radiator fan: idle until it starts, log `0105` and `22204A` | — |
 | Any warm idle | D1 rest: light taps on the block near the knock sensor, and 3500 rpm | Warm engine, a helper |
 | Next refuel | E1 before and about 10 km after | — |
 | With a multimeter | A3: heater resistance cold, 12 V heater supply, signal ground; knock sensor resistance and connector (H8 d) | Multimeter, engine off |

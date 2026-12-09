@@ -45,6 +45,9 @@ python sanitize_car_data.py --out ../car_data/<yyyy-mm> --vin-from ../logs/snaps
 | `elm_20261208_205418.log` | Fuel pump test in the default session: `7F 30 7F` |
 | `elm_20261208_205627.log` | Phase recognition counters (not growing since session 01), distance since clear |
 | `live_20261208_205918_cata.csv` (+ `_dtc.csv`) | Catalyst road test, 25 min: both O2 sensors every 1.5 s, speed, rpm, load, coolant, fuel status |
+| `live_20261209_083345_cold_idle.csv` (+ `_dtc.csv`) | Cold start after an overnight soak, 19 min idle, wiggle test; O2, heater PWM and strategy, coolant, IAT, trims; P0130 goes pending in the first 2 min |
+| `elm_20261209_083328.log` | Cold soak, ignition on: coolant and intake air 30 °C, battery 12.2 V |
+| `elm_20261209_085303.log` | After the cold start: full `1902FF` list (only P0130-13 failed), P0130 extended data (64 occurrences) |
 | `live_20261208_202110_ac_cycle.csv` | A/C cycle at warm idle: off 1.5 min, on 2 min, off |
 | `decode_V42_idle63C.txt` | All 666 fields of the V42 sweep, decoded with the V42 definition |
 | `fit_20261208_all3_v2.txt` | Definition ranking over the three snapshots (fixed scorer) |
