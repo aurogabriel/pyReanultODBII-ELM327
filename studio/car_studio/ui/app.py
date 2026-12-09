@@ -31,6 +31,7 @@ from car_studio.ui.pages_diag import CodesPage, OverviewPage
 from car_studio.ui.pages_ecu import AllValuesPage, IdentPage
 from car_studio.ui.pages_live import GraphsPage, LiveDataPage
 from car_studio.ui.pages_system import ConnectionPage
+from car_studio.ui.pages_trip import TripPage
 from car_studio.ui.widgets import HEADER_BG, HEADER_INK, HEADER_INK_2, LOGO_BG, StatusChip
 
 TICK_S = 1.0
@@ -43,7 +44,8 @@ NAV = [
     ("DIAGNOSIS", [("overview", "Overview", ft.Icons.DASHBOARD), ("codes", "Trouble codes", ft.Icons.WARNING_AMBER),
                    ("live", "Live data", ft.Icons.LIST_ALT), ("graphs", "Graphs", ft.Icons.SHOW_CHART)]),
     ("ECU", [("ident", "Identification", ft.Icons.BADGE), ("values", "All values", ft.Icons.MEMORY)]),
-    ("DATA", [("sessions", "Sessions", ft.Icons.FOLDER_OPEN), ("report", "Report", ft.Icons.DESCRIPTION)]),
+    ("DATA", [("sessions", "Sessions", ft.Icons.FOLDER_OPEN), ("trip", "Trip analysis", ft.Icons.ROUTE),
+              ("report", "Report", ft.Icons.DESCRIPTION)]),
     ("SYSTEM", [("connection", "Connection", ft.Icons.BLUETOOTH)]),
 ]
 
@@ -97,7 +99,7 @@ def main(page: ft.Page) -> None:
 
     ctx = Ctx(page, st, safe, notify)
     pages = {p.key: p for p in (OverviewPage(ctx), CodesPage(ctx), LiveDataPage(ctx), GraphsPage(ctx),
-                                IdentPage(ctx), AllValuesPage(ctx), SessionsPage(ctx), ReportPage(ctx),
+                                IdentPage(ctx), AllValuesPage(ctx), SessionsPage(ctx), TripPage(ctx), ReportPage(ctx),
                                 ConnectionPage(ctx))}
     conn: ConnectionPage = pages["connection"]
     body = ft.Container(content=pages["overview"].root, expand=True,

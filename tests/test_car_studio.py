@@ -23,6 +23,8 @@ from elm_probe import classify  # noqa: E402
 
 STUDIO = ROOT / "studio"
 WARMUP_CSV = ROOT / "car_data/2026-12/live_20261208_121303_warmup_from39C.csv"
+ROAD1_CSV = ROOT / "car_data/2026-12/live_20261208_182232_road1.csv"
+ROAD2_CSV = ROOT / "car_data/2026-12/live_20261208_194913_road2.csv"
 
 # Replies as the adapter sends them after the setup (headers on, spaces off). The mode 01/03/07
 # lines are the 2026-12-07/08 captures; the 22xxxx lines match the committed V42 snapshot.
@@ -637,3 +639,132 @@ def test_all_values_mounts_one_page_of_answered_fields():
     p.filter.value = "222051"                     # asked for: listed even without a value
     p._apply_filter(first_page=True)
     assert [r.data.split()[0] for r in p._matches] == ["222051"]
+
+
+# ---------------------------------------------------------------- trip analysis
+
+def _drive(lean_driving=0.0, o2_stuck=None, cut_mv=50.0, volts=14.1, codes_at=None, gap=None, end_s=1200):
+    """A 20-minute trip sampled every 2 s: cold idle, road with a deceleration every 2 min, warm
+    idle. Faults are injected through the arguments."""
+    from car_studio.service.acquisition import DtcState
+    out = []
+    t = 0.0
+    while t <= end_s:
+        if gap and gap[0] < t < gap[1]:
+            t += 2
+            continue
+        cool = min(90.0, 40 + t / 600 * 50)
+        idle = t < 120 or t >= 900
+        decel = not idle and int(t) % 120 < 10
+        closed = t >= 150 and not decel
+        v = {"coolant": cool, "battery": volts, "ltft": 1.0, "stft": 2.0 if int(t / 2) % 2 else -2.0}
+        if idle:
+            v.update(speed=0, rpm=800 + (20 if int(t / 2) % 2 else 0), load=25, map=35)
+        elif decel:
+            v.update(speed=60, rpm=2000, load=10, map=25)
+        else:
+            v.update(speed=80, rpm=2500, load=50, map=60)
+            v["stft"] += lean_driving
+        v["fuel_status"] = 2 if closed else 4 if decel else 1
+        mv = (800 if int(t / 2) % 2 else 100) if closed else cut_mv if decel else 450
+        if o2_stuck and o2_stuck[0] <= t <= o2_stuck[1]:
+            mv = o2_stuck[2]
+        v["o2_up_v"] = mv / 1000
+        out.append(Sample(t, "", {}, v))
+        t += 2
+    changes = [DtcState(time="00:00:05", t_s=5, mil="MIL off")]
+    if codes_at:
+        changes.append(DtcState(time="00:11:40", t_s=codes_at, mil="MIL off", pending="P0130"))
+    return out, changes
+
+
+def test_trip_healthy_drive_finds_nothing():
+    from car_studio.service import trip
+    samples, changes = _drive()
+    t = trip.analyse(samples, changes)
+    by = {f.system: f for f in t.findings}
+    assert t.status == "good", [(f.system, f.status, f.title) for f in t.findings]
+    assert all(f.status == "good" for f in t.findings), [(f.system, f.status, f.title) for f in t.findings]
+    assert "7 of 7 decelerations" in by["O2 sensor response to fuel cut"].evidence
+    summary = dict(t.summary)
+    assert summary["Max speed"] == "80 km/h" and summary["Decelerations with fuel cut"] == "7"
+
+
+def test_trip_flags_injected_faults_with_where_and_codes():
+    from car_studio.service import trip
+    samples, changes = _drive(lean_driving=16.0, o2_stuck=(400, 620, 200), cut_mv=600, volts=13.0,
+                              codes_at=700, gap=(1000, 1040))
+    t = trip.analyse(samples, changes)
+    by = {f.system: f for f in t.findings}
+    assert t.status == "critical"
+    assert [f.status for f in t.findings] == sorted((f.status for f in t.findings), key=trip.ORDER.get)
+    o2 = by["O2 sensor activity (upstream)"]
+    assert o2.status == "critical" and "P0134" in o2.could_set
+    assert any(400 <= e.t0 <= 430 and e.t1 >= 600 for e in o2.episodes)     # warm (75 °C) from 420 s
+    cut = by["O2 sensor response to fuel cut"]
+    assert cut.status == "warning" and len(cut.episodes) == 5 and "5 of 7" in cut.title   # 2 fell in the stuck window
+    trims = by["Fuel mixture (fuel trims)"]
+    assert trims.status == "warning" and trims.could_set == ("P0171",)
+    assert "under load only" in trims.advice and "P0130" in trims.advice     # the stored code is named
+    assert by["Charging system"].status == "warning" and by["Charging system"].could_set == ("P0562",)
+    codes = by["Trouble codes during the trip"]
+    assert codes.status == "critical" and "P0130 at 11.7 min" in codes.title and "80 km/h" in codes.title
+    assert by["Recording quality"].status == "warning"
+    assert "System too lean" in trims.code_lines()[0]
+    png = charts.render(("o2", "trims"), samples, None, 800, 120, changes,
+                        [(e.t0, e.t1, f.status, e.note) for f in t.findings for e in f.episodes])
+    assert png and png[:4] == b"\x89PNG"
+
+
+def test_trip_says_unknown_when_the_drive_lacks_the_conditions():
+    from car_studio.service import trip
+    samples, changes = sessions.load(WARMUP_CSV)       # 5 min of idle, 39 -> 64 °C
+    by = {f.system: f for f in trip.analyse(samples, changes).findings}
+    assert by["O2 sensor response to fuel cut"].status == "unknown"      # never moved
+    assert by["Cooling system"].status == "unknown"                       # never reached 80 °C
+    assert by["O2 sensor activity (upstream)"].status == "good"          # closed loop: the ECU judged it ready
+    assert trip.analyse([], []).findings == []
+
+
+def test_trip_on_the_first_real_road_test():
+    """2026-12-08 18:22, 13 min / 6.9 km from cold: the engine peaked at 68 °C and cooled on the
+    road (thermostat open?); the V42 flags overrun fuel cut as fuel status 1, not 4."""
+    from car_studio.service import trip
+    samples, changes = sessions.load(ROAD1_CSV)
+    t = trip.analyse(samples, changes)
+    by = {f.system: f for f in t.findings}
+    assert dict(t.summary)["Decelerations with fuel cut"] == "7"
+    assert by["O2 sensor response to fuel cut"].status == "good"
+    assert by["O2 sensor activity (upstream)"].status == "good"
+    cool = by["Cooling system"]
+    assert cool.status == "warning" and "P0128" in cool.could_set and cool.episodes
+    assert t.status == "warning"
+
+
+def test_trip_overheat_and_thermostat():
+    from car_studio.service import trip
+    hot = [Sample(t, "", {}, {"coolant": 95 + t / 60, "rpm": 800}) for t in range(0, 1000, 5)]
+    assert trip.check_coolant(hot).status == "critical"
+    cold = [Sample(t, "", {}, {"coolant": 40 + t / 100, "rpm": 2000, "speed": 70}) for t in range(0, 1200, 5)]
+    f = trip.check_coolant(cold)
+    assert f.status == "warning" and "P0128" in f.could_set
+
+
+def test_trip_fuel_cut_fails_on_every_deceleration():
+    from car_studio.service import trip
+    samples, _ = _drive(cut_mv=600)
+    f = trip.check_o2_fuel_cut(samples)
+    assert f.status == "critical" and len(f.episodes) == 7
+
+
+def test_trip_on_the_second_road_test_starting_warm():
+    """2026-12-08 19:49, 18 min / 9.8 km, started at ~78 °C: peaked at 82 °C, then fell to 66 °C at
+    75 km/h under full load. Revving at a standstill must not count as idle."""
+    from car_studio.service import trip
+    samples, changes = sessions.load(ROAD2_CSV)
+    by = {f.system: f for f in trip.analyse(samples, changes).findings}
+    cool = by["Cooling system"]
+    assert cool.status == "warning" and "P0128" in cool.could_set
+    assert any(e.t1 - e.t0 >= 180 for e in cool.episodes)
+    assert by["Idle stability"].status == "good"
+    assert by["O2 sensor response to fuel cut"].status == "good"

@@ -13,6 +13,7 @@ from car_studio.service import signals
 O2_SWITCH_MV = 450.0         # stoichiometric switch point of a zirconia sensor
 CLOSED_LOOP = 2              # PID 03 fuel system status
 OPEN_LOOP_DRIVING = 4        # includes decel fuel cut and full-load enrichment
+OVERRUN_STATUS = (1, OPEN_LOOP_DRIVING)   # the V42 reports overrun fuel cut as 1 (road test 2026-12-08)
 FUEL_CUT_MAX_LOAD = 20.0     # % load treated as overrun when open loop (driving)
 FULL_LOAD_MIN_LOAD = 80.0
 
@@ -149,7 +150,8 @@ def compute(samples, dtc_changes=()) -> list[Metric]:
         add("O2 upstream", "Switching (closed loop)", f"{n} crossings in {mins:.1f} min ({n / mins:.1f}/min)",
             "sampling every few seconds undercounts real switching")
     cut = [mv for s in samples if (mv := signals.o2_upstream_mv(s.values)) is not None
-           and s.values.get("fuel_status") == OPEN_LOOP_DRIVING and s.values.get("load", 100) < FUEL_CUT_MAX_LOAD]
+           and s.values.get("fuel_status") in OVERRUN_STATUS and s.values.get("load", 100) < FUEL_CUT_MAX_LOAD
+           and s.values.get("speed", 20) >= 20]          # recordings without speed: kept
     add("O2 upstream", "During decel fuel cut", _mmm(cut, 0, "mV") and f"{_mmm(cut, 0, 'mV')} (n={len(cut)})",
         "a healthy sensor drops below ~100 mV")
     full = [mv for s in samples if (mv := signals.o2_upstream_mv(s.values)) is not None

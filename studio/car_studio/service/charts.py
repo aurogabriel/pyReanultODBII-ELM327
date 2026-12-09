@@ -17,6 +17,8 @@ from car_studio.service import signals
 SLOTS = ["#257de0", "#f47230", "#00b894", "#f2a600"]
 INK, INK_2, GRID, SURFACE = "#191919", "#666666", "#e7e7e7", "#ffffff"
 CRITICAL = "#dc3c3d"          # status colour: DTC changes only, always with a text label
+SPAN_TINT = {"critical": ("#dc3c3d", 0.14), "warning": ("#fbb315", 0.24)}   # trip findings, labelled
+SPAN_LABELS_MAX = 8
 
 
 @dataclass(frozen=True)
@@ -75,13 +77,15 @@ def _points(samples, get, t_from):
 
 @serialized
 def render(panel_keys, samples, window_s: float | None = None, width_px: int = 1100,
-           panel_px: int = 170, dtc_changes=()) -> bytes | None:
+           panel_px: int = 170, dtc_changes=(), spans=()) -> bytes | None:
     """PNG of the chosen panels (PANELS keys or Panel objects) over the last window_s seconds.
 
+    spans: (t0_s, t1_s, status, label) stretches to shade (trip findings), labelled on top.
     Panels with no data are left out; None when nothing has data."""
     if not samples:
         return None
     t_from = samples[-1].t_s - window_s if window_s else samples[0].t_s
+    spans = [sp for sp in spans if sp[1] >= t_from]
     data = []
     for k in panel_keys:
         p = PANELS.get(k) if isinstance(k, str) else k
@@ -115,6 +119,12 @@ def render(panel_keys, samples, window_s: float | None = None, width_px: int = 1
                 ax.axvline(x, color=INK_2, linewidth=0.8, linestyle=":")
             for x, _ in changes:
                 ax.axvline(x, color=CRITICAL, linewidth=1.0)
+            for t0, t1, status, _ in spans:
+                color, alpha = SPAN_TINT.get(status, (INK_2, 0.12))
+                if t1 > t0:
+                    ax.axvspan(t0 / 60, t1 / 60, color=color, alpha=alpha, linewidth=0)
+                else:
+                    ax.axvline(t0 / 60, color=color, linewidth=1.2)
             ax.set_title(f"{p.title} ({p.unit})", loc="left", fontsize=9, color=INK, pad=3)
             ax.grid(True, color=GRID, linewidth=0.6)
             ax.tick_params(colors=INK_2, labelsize=8, length=0)
@@ -130,9 +140,16 @@ def render(panel_keys, samples, window_s: float | None = None, width_px: int = 1
         for x, m in marks:
             top.annotate(m, (x, 1), xycoords=("data", "axes fraction"), xytext=(2, -10),
                          textcoords="offset points", fontsize=7, color=INK_2)
-        for x, txt in changes:
+        for i, (x, txt) in enumerate(changes):
+            if i == 0 and txt == "no codes" and dtc_changes and dtc_changes[0].t_s >= t_from:
+                continue          # the first read is a starting point, not a change; its label hid the title
             top.annotate(f"DTC: {txt}", (x, 1), xycoords=("data", "axes fraction"), xytext=(2, 2),
                          textcoords="offset points", fontsize=7, color=INK)
+        for t0, _t1, _status, label in list(spans)[:SPAN_LABELS_MAX]:
+            if label:
+                top.annotate(label, (t0 / 60, 1), xycoords=("data", "axes fraction"), xytext=(3, -11),
+                             textcoords="offset points", fontsize=7, color=INK,
+                             bbox={"boxstyle": "round,pad=0.2", "fc": SURFACE, "ec": "none", "alpha": 0.85})
         axes[-1, 0].set_xlabel("minutes since start", fontsize=8, color=INK_2)
         fig.tight_layout(pad=0.6, h_pad=0.8)
         buf = io.BytesIO()

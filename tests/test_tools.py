@@ -48,10 +48,16 @@ def test_other_memory_access_refused(cmd):
                     allow_clear=True) is not None
 
 
-@pytest.mark.parametrize("cmd", ["10C0", "1081", "1085"])
+@pytest.mark.parametrize("cmd", ["10C0", "1081"])
 def test_session_needs_flag(cmd):
     assert classify(cmd) is not None
     assert classify(cmd, allow_session=True) is None
+
+
+@pytest.mark.parametrize("cmd", ["1085", "1002", "1003", "10", "10C001"])
+def test_other_sessions_refused_even_with_flag(cmd):
+    assert classify(cmd, allow_session=True, allow_actuators=frozenset({"10"}),
+                    allow_clear=True) is not None
 
 
 @pytest.mark.parametrize("cmd", ["04", "14FFFFFF"])

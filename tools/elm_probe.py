@@ -31,7 +31,8 @@ LOG_DIR = pathlib.Path(__file__).resolve().parent.parent / "logs"
 #   3E tester present.
 # L (link, always allowed): 81/82 KWP2000 StartCommunication / StopCommunication.
 #   Link setup and teardown only: no diagnostic session, nothing written.
-# S (session): 10 xx DiagnosticSessionControl. Needs allow_session.
+# S (session): 10 xx DiagnosticSessionControl. Needs allow_session, and only the sessions in
+#   ALLOWED_SESSIONS (default 1081, extended diagnostic 10C0). Programming (1085) is never sent.
 # A (actuator / routine): 30 InputOutputControlByLocalIdentifier, 2F
 #   InputOutputControlByIdentifier, 31/32 Start/StopRoutineByLocalIdentifier.
 #   Each needs an explicit prefix in allow_actuators, e.g. "3035" (output 0x35)
@@ -43,6 +44,7 @@ LOG_DIR = pathlib.Path(__file__).resolve().parent.parent / "logs"
 READ_SERVICES = {"01", "02", "03", "06", "07", "09", "0A", "17", "18", "19", "21", "22", "3E"}
 LINK_SERVICES = {"81", "82"}
 SESSION_SERVICES = {"10"}
+ALLOWED_SESSIONS = {"1081", "10C0"}
 ACTUATOR_SERVICES = {"30", "2F", "31", "32"}
 CLEAR_SERVICES = {"04", "14"}
 
@@ -107,6 +109,8 @@ def classify(cmd: str, allow_session: bool = False, allow_actuators: frozenset[s
     if t in ("R", "L"):
         return None
     if t == "S":
+        if c not in ALLOWED_SESSIONS:
+            return f"session {c} not allowed (only {', '.join(sorted(ALLOWED_SESSIONS))})"
         return None if allow_session else "session change needs --allow-session"
     if t == "C":
         return None if allow_clear else "DTC clear needs --allow-clear (erases freeze frame)"

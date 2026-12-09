@@ -15,6 +15,16 @@ from car_studio.ui.widgets import BREAKPOINTS, caption, card, page_title, png_ur
 SESSION_LIST_MAX = 200
 
 
+def recording_items(ctx: Ctx, on_open) -> list[ft.Control]:
+    """Clickable list of the recordings, newest first; on_open(info, e) runs on click."""
+    items = sessions.list_sessions()[:SESSION_LIST_MAX]
+    return [ft.Container(
+        ft.Column([ft.Text(i.title, size=13), caption(f"{i.size_kb:.0f} kB" + ("  ·  car_data" if i.committed else ""))],
+                  spacing=0),
+        padding=ft.Padding.symmetric(horizontal=8, vertical=6), border_radius=ft.BorderRadius.all(6),
+        on_click=ctx.safe(functools.partial(on_open, i))) for i in items] or [caption("No recordings yet.")]
+
+
 class SessionsPage:
     key = "sessions"
 
@@ -27,12 +37,14 @@ class SessionsPage:
         self.busy = ft.ProgressRing(width=18, height=18, visible=False)
         self.btn_report = ft.OutlinedButton(content="Report from this recording", icon=ft.Icons.DESCRIPTION,
                                             visible=False, on_click=ctx.safe(lambda e: ctx.go("report")))
+        self.btn_trip = ft.OutlinedButton(content="Analyse this trip", icon=ft.Icons.ROUTE,
+                                          visible=False, on_click=ctx.safe(lambda e: ctx.go("trip")))
         left = ft.Container(ft.Column([ft.Row([ft.Text("Recordings", size=14, weight=ft.FontWeight.BOLD),
                                                ft.IconButton(icon=ft.Icons.REFRESH, tooltip="Refresh",
                                                              on_click=ctx.safe(lambda e: self._fill()))]),
                                        self.list], spacing=4), width=300)
         right = ft.ListView([page_title("Sessions", "Recordings made here or with live_logger"),
-                             ft.Row([self.title, self.busy, self.btn_report], spacing=10, wrap=True),
+                             ft.Row([self.title, self.busy, self.btn_trip, self.btn_report], spacing=10, wrap=True),
                              self.metrics, self.chart], spacing=10, expand=True)
         self.root = ft.Row([left, ft.VerticalDivider(width=1), right], expand=True,
                            vertical_alignment=ft.CrossAxisAlignment.STRETCH)
@@ -47,12 +59,7 @@ class SessionsPage:
 
     def _fill(self) -> None:
         self._filled = True
-        items = sessions.list_sessions()[:SESSION_LIST_MAX]
-        self.list.controls = [ft.Container(
-            ft.Column([ft.Text(i.title, size=13), caption(f"{i.size_kb:.0f} kB" + ("  ·  car_data" if i.committed else ""))],
-                      spacing=0),
-            padding=ft.Padding.symmetric(horizontal=8, vertical=6), border_radius=ft.BorderRadius.all(6),
-            on_click=self.ctx.safe(functools.partial(self._open, i))) for i in items] or [caption("No recordings yet.")]
+        self.list.controls = recording_items(self.ctx, self._open)
         try:
             self.list.update()
         except Exception:  # noqa: BLE001 - not on the page yet; the page switch updates it
@@ -70,7 +77,7 @@ class SessionsPage:
         finally:
             self.busy.visible = False
         self.ctx.st.session = (info, samples, changes)
-        self.btn_report.visible = True
+        self.btn_report.visible = self.btn_trip.visible = True
         groups: dict[str, list] = {}
         for m in ms:
             groups.setdefault(m.group, []).append(m)
